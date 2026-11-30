@@ -607,7 +607,7 @@ internal fun PlaylistHeaderSearchBar(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(
-                    MiuixIcons.Regular.Search,
+                    MiuixIcons.Search,
                     contentDescription = null,
                     modifier = Modifier.size(20.dp),
                     tint = Color(palette.subText),
@@ -645,7 +645,7 @@ internal fun PlaylistHeaderSearchBar(
                 )
                 if (query.isNotEmpty()) {
                     IconButton(onClick = { onQueryChange("") }, modifier = Modifier.size(32.dp)) {
-                        Icon(MiuixIcons.Regular.Close, tr("clear", "清空"), Modifier.size(18.dp), tint = Color(palette.subText))
+                        Icon(MiuixIcons.Close, tr("clear", "清空"), Modifier.size(18.dp), tint = Color(palette.subText))
                     }
                 }
             }
@@ -739,7 +739,7 @@ internal fun PlaylistHeaderSearchBar(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
-                imageVector = MiuixIcons.Regular.Search,
+                imageVector = MiuixIcons.Search,
                 contentDescription = null,
                 modifier = Modifier.size(CouiSearchBarDefaults.iconSize),
                 tint = scheme.onSurfaceVariantSummary,
@@ -784,7 +784,7 @@ internal fun PlaylistHeaderSearchBar(
                     modifier = Modifier.size(32.dp),
                 ) {
                     Icon(
-                        imageVector = MiuixIcons.Regular.Close,
+                        imageVector = MiuixIcons.Close,
                         contentDescription = tr("clear", "清空"),
                         modifier = Modifier.size(18.dp),
                         tint = scheme.onSurfaceVariantSummary,

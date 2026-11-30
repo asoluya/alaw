@@ -145,7 +145,7 @@ internal fun SheetActionRow(
                 DropdownArrowEndAction(arrowTint)
             } else if (!destructive) {
                 Image(
-                    imageVector = MiuixIcons.Basic.ArrowRight,
+                    imageVector = MiuixIcons.ArrowRight,
                     contentDescription = null,
                     modifier = Modifier.size(DropdownDefaults.ArrowSize),
                     colorFilter = ColorFilter.tint(arrowTint),
@@ -205,7 +205,7 @@ internal fun SheetActionRow(
                 DropdownArrowEndAction(arrowTint)
             } else if (!destructive) {
                 Image(
-                    imageVector = MiuixIcons.Basic.ArrowRight,
+                    imageVector = MiuixIcons.ArrowRight,
                     contentDescription = null,
                     modifier = Modifier.size(DropdownDefaults.ArrowSize),
                     colorFilter = ColorFilter.tint(arrowTint),

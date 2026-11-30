@@ -497,7 +497,7 @@ internal fun OneUiPreferenceRow(
             Spacer(Modifier.width(6.dp))
         }
         Icon(
-            imageVector = MiuixIcons.Regular.ChevronForward,
+            imageVector = MiuixIcons.ChevronForward,
             contentDescription = null,
             tint = Color(palette.subText).copy(alpha = 0.7f),
             modifier = Modifier.size(16.dp),

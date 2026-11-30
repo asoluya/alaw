@@ -98,7 +98,7 @@ private fun DiscoverSongRow(song: Song, model: AlawViewModel, modifier: Modifier
             }
             IconButton(onClick = { model.toggleFavorite(song) }, modifier = Modifier.size(36.dp)) {
                 Image(
-                    if (favorite) MiuixIcons.Regular.FavoritesFill else MiuixIcons.Regular.Favorites,
+                    if (favorite) MiuixIcons.FavoritesFill else MiuixIcons.Favorites,
                     if (favorite) tr("unfavorite", "取消收藏") else tr("favorite", "收藏"),
                     Modifier.size(20.dp),
                     colorFilter = ColorFilter.tint(

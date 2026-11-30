@@ -286,7 +286,7 @@ internal fun toolbarGlassHighlight(progress: Float = 0f): Highlight {
 @Composable
 private fun GlassBackButton(backdrop: LayerBackdrop, collapsedFraction: Float, onClick: () -> Unit) {
     GlassToolbarIconButton(
-        icon = MiuixIcons.Regular.ChevronBackward,
+        icon = MiuixIcons.ChevronBackward,
         description = tr("\u8fd4\u56de", "\u8fd4\u56de"),
         onClick = onClick,
         backdrop = backdrop,

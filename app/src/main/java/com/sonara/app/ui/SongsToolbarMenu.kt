@@ -79,11 +79,11 @@ internal fun SongsToolbarMenu(
         dismiss()
     }
     val items = listOf(
-        DropdownItem(tr("refresh", "刷新"), icon = { modifier -> Image(MiuixIcons.Regular.Refresh, null, modifier.size(22.dp), colorFilter = ColorFilter.tint(iconColor)) }),
-        DropdownItem(tr("shuffle", "随机播放"), icon = { modifier -> Image(MiuixIcons.Regular.ConvertFile, null, modifier.size(22.dp), colorFilter = ColorFilter.tint(iconColor)) }),
-        DropdownItem(tr("multi_select", "多选"), icon = { modifier -> Image(MiuixIcons.Regular.SelectAll, null, modifier.size(22.dp), colorFilter = ColorFilter.tint(iconColor)) }),
+        DropdownItem(tr("refresh", "刷新"), icon = { modifier -> Image(MiuixIcons.Refresh, null, modifier.size(22.dp), colorFilter = ColorFilter.tint(iconColor)) }),
+        DropdownItem(tr("shuffle", "随机播放"), icon = { modifier -> Image(MiuixIcons.ConvertFile, null, modifier.size(22.dp), colorFilter = ColorFilter.tint(iconColor)) }),
+        DropdownItem(tr("multi_select", "多选"), icon = { modifier -> Image(MiuixIcons.SelectAll, null, modifier.size(22.dp), colorFilter = ColorFilter.tint(iconColor)) }),
         DropdownItem(tr("sort", "排序"),
-            icon = { modifier -> Image(MiuixIcons.Regular.Sort, null, modifier.size(22.dp), colorFilter = ColorFilter.tint(iconColor)) }),
+            icon = { modifier -> Image(MiuixIcons.Sort, null, modifier.size(22.dp), colorFilter = ColorFilter.tint(iconColor)) }),
     )
     Box {
         GlassToolbarIconButton(AlawMoreHorizontalIcon, tr("more", "更多")) {

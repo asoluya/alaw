@@ -127,14 +127,14 @@ internal fun CloudDrivePage(model: AlawViewModel, padding: PaddingValues) {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 SeamlessCard(Modifier.weight(1f), onClick = { menuMounted = true; menuOpen = true }) {
                     Row(Modifier.padding(horizontal = 14.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Image(MiuixIcons.Regular.UploadCloud, null, Modifier.size(22.dp), colorFilter = ColorFilter.tint(MiuixTheme.colorScheme.primary))
+                        Image(MiuixIcons.UploadCloud, null, Modifier.size(22.dp), colorFilter = ColorFilter.tint(MiuixTheme.colorScheme.primary))
                         Text(tr("cloud_upload", "上传"), style = MiuixTheme.textStyles.body1, modifier = Modifier.padding(start = 10.dp))
                     }
                 }
                 val tasks = model.cloudUploadTasks
                 SeamlessCard(Modifier.weight(1f), onClick = { openQueue() }) {
                     Row(Modifier.padding(horizontal = 14.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Image(MiuixIcons.Regular.Refresh, null, Modifier.size(22.dp), colorFilter = ColorFilter.tint(MiuixTheme.colorScheme.primary))
+                        Image(MiuixIcons.Refresh, null, Modifier.size(22.dp), colorFilter = ColorFilter.tint(MiuixTheme.colorScheme.primary))
                         Column(Modifier.padding(start = 10.dp)) {
                             Text(tr("cloud_upload_queue", "上传队列"), style = MiuixTheme.textStyles.body1)
                             if (tasks.isNotEmpty()) {
@@ -266,7 +266,7 @@ private fun CloudUploadMenuSheet(
                 summary = tr("cloud_upload_from_library_summary", "上传已扫描的本地歌曲，支持多选"),
                 titleColor = top.yukonga.miuix.kmp.basic.BasicComponentColors(foreground, foreground.copy(alpha = .35f)),
                 summaryColor = top.yukonga.miuix.kmp.basic.BasicComponentColors(foreground.copy(alpha = .68f), foreground.copy(alpha = .3f)),
-                startAction = { Image(MiuixIcons.Regular.Music, null, Modifier.padding(end = 14.dp).size(24.dp), colorFilter = ColorFilter.tint(foreground)) },
+                startAction = { Image(MiuixIcons.Music, null, Modifier.padding(end = 14.dp).size(24.dp), colorFilter = ColorFilter.tint(foreground)) },
                 insideMargin = PaddingValues(horizontal = 20.dp, vertical = 12.dp),
                 onClick = { dismiss(); onPickLibrary() },
             )
@@ -275,7 +275,7 @@ private fun CloudUploadMenuSheet(
                 summary = tr("cloud_upload_from_folder_summary", "选择文件夹，音频文件全部加入上传队列"),
                 titleColor = top.yukonga.miuix.kmp.basic.BasicComponentColors(foreground, foreground.copy(alpha = .35f)),
                 summaryColor = top.yukonga.miuix.kmp.basic.BasicComponentColors(foreground.copy(alpha = .68f), foreground.copy(alpha = .3f)),
-                startAction = { Image(MiuixIcons.Regular.Folder, null, Modifier.padding(end = 14.dp).size(24.dp), colorFilter = ColorFilter.tint(foreground)) },
+                startAction = { Image(MiuixIcons.Folder, null, Modifier.padding(end = 14.dp).size(24.dp), colorFilter = ColorFilter.tint(foreground)) },
                 insideMargin = PaddingValues(horizontal = 20.dp, vertical = 12.dp),
                 onClick = { dismiss(); onPickFolder() },
             )
@@ -435,7 +435,7 @@ private fun CloudUploadQueueSheet(
                 ArrowPreference(
                     title = tr("cloud_upload_retry_failed", "重试全部失败"),
                     titleColor = top.yukonga.miuix.kmp.basic.BasicComponentColors(foreground, foreground.copy(alpha = .35f)),
-                    startAction = { Image(MiuixIcons.Regular.Refresh, null, Modifier.padding(end = 14.dp).size(24.dp), colorFilter = ColorFilter.tint(foreground)) },
+                    startAction = { Image(MiuixIcons.Refresh, null, Modifier.padding(end = 14.dp).size(24.dp), colorFilter = ColorFilter.tint(foreground)) },
                     insideMargin = PaddingValues(horizontal = 20.dp, vertical = 10.dp),
                     onClick = { model.retryFailedCloudUploads() },
                 )
@@ -444,7 +444,7 @@ private fun CloudUploadQueueSheet(
                 ArrowPreference(
                     title = tr("cloud_upload_cancel_waiting", "取消全部等待"),
                     titleColor = top.yukonga.miuix.kmp.basic.BasicComponentColors(foreground, foreground.copy(alpha = .35f)),
-                    startAction = { Image(MiuixIcons.Regular.Close, null, Modifier.padding(end = 14.dp).size(24.dp), colorFilter = ColorFilter.tint(foreground)) },
+                    startAction = { Image(MiuixIcons.Close, null, Modifier.padding(end = 14.dp).size(24.dp), colorFilter = ColorFilter.tint(foreground)) },
                     insideMargin = PaddingValues(horizontal = 20.dp, vertical = 10.dp),
                     onClick = { model.cancelWaitingCloudUploads() },
                 )
@@ -453,7 +453,7 @@ private fun CloudUploadQueueSheet(
                 ArrowPreference(
                     title = tr("cloud_upload_clear_finished", "清除已完成"),
                     titleColor = top.yukonga.miuix.kmp.basic.BasicComponentColors(foreground, foreground.copy(alpha = .35f)),
-                    startAction = { Image(MiuixIcons.Regular.Delete, null, Modifier.padding(end = 14.dp).size(24.dp), colorFilter = ColorFilter.tint(foreground)) },
+                    startAction = { Image(MiuixIcons.Delete, null, Modifier.padding(end = 14.dp).size(24.dp), colorFilter = ColorFilter.tint(foreground)) },
                     insideMargin = PaddingValues(horizontal = 20.dp, vertical = 10.dp),
                     onClick = { model.clearFinishedCloudUploads() },
                 )
@@ -475,7 +475,7 @@ private fun CloudUploadTaskRow(task: CloudUploadTask, onRetry: () -> Unit) {
             }
             if (task.status == CloudUploadStatus.FAILED) {
                 IconButton(onClick = onRetry) {
-                    Image(MiuixIcons.Regular.Refresh, tr("cloud_upload_retry", "重试"), Modifier.size(20.dp), colorFilter = ColorFilter.tint(foreground))
+                    Image(MiuixIcons.Refresh, tr("cloud_upload_retry", "重试"), Modifier.size(20.dp), colorFilter = ColorFilter.tint(foreground))
                 }
             }
         }

@@ -133,16 +133,16 @@ internal fun SongGridMenuSheet(
             HorizontalDivider(Modifier.padding(horizontal = 20.dp, vertical = 4.dp), color = foreground.copy(alpha = .14f))
             Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp)) {
                 cell(
-                    if (favorite) MiuixIcons.Regular.FavoritesFill else MiuixIcons.Regular.Favorites,
+                    if (favorite) MiuixIcons.FavoritesFill else MiuixIcons.Favorites,
                     if (favorite) tr("unfavorite", "取消收藏") else tr("favorite", "收藏"),
                     active = favorite,
                     activeColor = FavoriteActiveColor,
                 ) { model.toggleFavorite(song) }
-                cell(MiuixIcons.Regular.Layers, tr("play_next", "下一首播放")) { model.enqueueNext(song); dismiss() }
-                cell(MiuixIcons.Regular.AddFolder, tr("add_to_playlist", "收藏到歌单")) { playlistMounted = true; playlistOpen = true }
+                cell(MiuixIcons.Layers, tr("play_next", "下一首播放")) { model.enqueueNext(song); dismiss() }
+                cell(MiuixIcons.AddFolder, tr("add_to_playlist", "收藏到歌单")) { playlistMounted = true; playlistOpen = true }
                 if (song.cloud) {
                     cell(
-                        MiuixIcons.Regular.Hide,
+                        MiuixIcons.Hide,
                         if (disliked) tr("undo_dislike", "取消不感兴趣") else tr("dislike", "不感兴趣"),
                         active = disliked,
                     ) { model.toggleSongDislike(song); dismiss() }
@@ -150,11 +150,11 @@ internal fun SongGridMenuSheet(
             }
             Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp)) {
                 cell(
-                    MiuixIcons.Regular.ContactsCircle, tr("view_artist", "查看歌手"),
+                    MiuixIcons.ContactsCircle, tr("view_artist", "查看歌手"),
                     enabled = !song.cloud || song.artistId > 0 || song.artist.isNotBlank(),
                 ) { model.openSongArtist(song); dismiss() }
                 cell(
-                    MiuixIcons.Regular.Album, tr("view_album", "查看专辑"),
+                    MiuixIcons.Album, tr("view_album", "查看专辑"),
                     enabled = song.albumId > 0 || song.album.isNotBlank() || !song.cloud,
                 ) { model.openSongAlbum(song); dismiss() }
                 // Keep the navigation row's rhythm at four columns even

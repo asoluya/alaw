@@ -111,7 +111,7 @@ internal fun PlayerActionsSheet(model: AlawViewModel, show: Boolean, menuBackdro
                     val summary = current?.let { cloudQualityText(it, model.streamInfo?.takeIf { s -> s.level == it.quality.level }, model.audioFormat) }
                         ?: model.streamInfo?.let { stream -> StreamQuality.entries.firstOrNull { it.level == stream.level }?.let { cloudQualityText(CloudQuality(it, AudioDetails()), stream, model.audioFormat) } }
                         ?: if (model.qualityLoading) tr("loading", "加载中…") else qualityName(model.quality)
-                    SheetDropdown(MiuixIcons.Regular.AppRecording, tr("select_quality", "选择音质"), summary, menuBackdrop,
+                    SheetDropdown(MiuixIcons.AppRecording, tr("select_quality", "选择音质"), summary, menuBackdrop,
                         DropdownEntry(buildList {
                             if (model.qualityError) add(DropdownItem(tr("quality_retry", "获取音质失败，点击重试"), onClick = model::refreshQualities))
                             addAll(qualityDropdownItems(levels, current?.quality ?: model.quality, model.qualityLocked, { cloudQualityText(it) }) { model.selectQuality(it.quality) })
@@ -131,32 +131,32 @@ internal fun PlayerActionsSheet(model: AlawViewModel, show: Boolean, menuBackdro
             }
             divider()
             Column(group1Modifier, verticalArrangement = Arrangement.spacedBy(if (effectiveExpressive != null) 2.dp else 0.dp)) {
-                action(MiuixIcons.Regular.Album, tr("album", "专辑"), song.album, !song.cloud || song.albumId > 0, position = SheetItemPosition.TOP) {
+                action(MiuixIcons.Album, tr("album", "专辑"), song.album, !song.cloud || song.albumId > 0, position = SheetItemPosition.TOP) {
                     openCollectionFromSheet { model.openSongAlbum(song) }
                 }
                 val artistPos = SheetItemPosition.MIDDLE
                 if (artists.size > 1) {
-                    SheetDropdown(MiuixIcons.Regular.ContactsCircle, tr("artist", "艺术家"), song.artist, menuBackdrop,
+                    SheetDropdown(MiuixIcons.ContactsCircle, tr("artist", "艺术家"), song.artist, menuBackdrop,
                         DropdownEntry(artists.map { artist ->
                             DropdownItem(artist.name, enabled = !song.cloud || artist.id > 0 || artist.name.isNotBlank(),
                                 icon = { modifier -> Artwork(artist.artwork, modifier.size(30.dp), circular = true) },
                                 onClick = { openCollectionFromSheet { model.openSongArtist(song, artist) } })
                         }), expressive = effectiveExpressive, position = artistPos)
-                } else action(MiuixIcons.Regular.ContactsCircle, tr("artist", "艺术家"), song.artist, !song.cloud || song.artistId > 0 || song.artist.isNotBlank(), position = artistPos) {
+                } else action(MiuixIcons.ContactsCircle, tr("artist", "艺术家"), song.artist, !song.cloud || song.artistId > 0 || song.artist.isNotBlank(), position = artistPos) {
                     openCollectionFromSheet { model.openSongArtist(song) }
                 }
                 if (!song.cloud) {
-                    action(MiuixIcons.Regular.File, tr("tag_editor", "标签编辑器"), position = SheetItemPosition.MIDDLE) {
+                    action(MiuixIcons.File, tr("tag_editor", "标签编辑器"), position = SheetItemPosition.MIDDLE) {
                         dismiss(); closePlayer(); openPage(tagEditorRoute(song))
                     }
-                    action(MiuixIcons.Regular.Info, tr("audio_info", "音频信息"), position = SheetItemPosition.BOTTOM) {
+                    action(MiuixIcons.Info, tr("audio_info", "音频信息"), position = SheetItemPosition.BOTTOM) {
                         audioInfoOpen = true
                     }
                 }
             }
             divider()
             Column(group1Modifier, verticalArrangement = Arrangement.spacedBy(if (effectiveExpressive != null) 2.dp else 0.dp)) {
-                SheetDropdown(MiuixIcons.Regular.Timer, tr("sleep_timer", "定时关闭"),
+                SheetDropdown(MiuixIcons.Timer, tr("sleep_timer", "定时关闭"),
                     if (model.sleepRemaining > 0) timerText(model.sleepRemaining) else tr("timer_off", "未开启"), menuBackdrop,
                     DropdownEntry(listOf(DropdownItem(tr("cancel_timer", "取消定时关闭"), selected = model.sleepRemaining == 0L, onClick = { model.setSleepTimer(0) })) +
                         listOf(5, 10, 15, 30, 45, 60, 90, 120).map { minutes ->
@@ -165,7 +165,7 @@ internal fun PlayerActionsSheet(model: AlawViewModel, show: Boolean, menuBackdro
                                 onClick = { model.setSleepTimer(minutes) })
                         }), expressive = effectiveExpressive, position = SheetItemPosition.TOP)
                 val speeds = listOf(.5f, .75f, 1f, 1.5f, 2f, 3f)
-                SheetDropdown(MiuixIcons.Regular.SearchDevice, tr("playback_speed", "倍速播放"), speedText(model.playbackSpeed), menuBackdrop,
+                SheetDropdown(MiuixIcons.SearchDevice, tr("playback_speed", "倍速播放"), speedText(model.playbackSpeed), menuBackdrop,
                     DropdownEntry(speeds.map { speed -> DropdownItem(speedText(speed), selected = speed == model.playbackSpeed, onClick = { model.changePlaybackSpeed(speed) }) }),
                     expressive = effectiveExpressive, position = SheetItemPosition.BOTTOM)
             }

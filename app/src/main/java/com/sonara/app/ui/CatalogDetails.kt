@@ -1025,7 +1025,7 @@ private fun CatalogInfoArtworkCard(
         if (showDownloadButton) {
             Box(Modifier.align(Alignment.BottomEnd).padding(14.dp)) {
                 GlassToolbarIconButton(
-                    icon = MiuixIcons.Regular.Download,
+                    icon = MiuixIcons.Download,
                     description = downloadDescription,
                     backdrop = coverBackdrop,
                     collapsedFraction = 1f,
@@ -1326,7 +1326,7 @@ private fun dateText(value: Long) = java.text.DateFormat.getDateInstance(java.te
 private fun CatalogSectionLink(title: String, margin: Dp, foreground: Color, onClick: () -> Unit) {
     Row(Modifier.padding(horizontal = margin, vertical = 16.dp).clickable(onClick = onClick), verticalAlignment = Alignment.CenterVertically) {
         Text(title, color = foreground, fontWeight = FontWeight.SemiBold, style = MiuixTheme.textStyles.title3)
-        Image(MiuixIcons.Regular.ChevronForward, title, Modifier.padding(start = 4.dp).size(18.dp),
+        Image(MiuixIcons.ChevronForward, title, Modifier.padding(start = 4.dp).size(18.dp),
             colorFilter = ColorFilter.tint(foreground.copy(alpha = .66f)))
     }
 }

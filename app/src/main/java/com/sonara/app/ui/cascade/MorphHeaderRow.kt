@@ -110,7 +110,7 @@ internal fun MorphHeaderRow(
                             height = DropdownDefaults.ChevronSize.height,
                         )
                         .graphicsLayer { rotationZ = arrowRotation() },
-                    imageVector = MiuixIcons.Basic.ArrowRight,
+                    imageVector = MiuixIcons.ArrowRight,
                     colorFilter = chevronColorFilter,
                     contentDescription = null,
                 )

@@ -362,7 +362,7 @@ internal fun LyricShareRoute(model: AlawViewModel, onBack: () -> Unit, isActive:
         onBack = { if (generated) generated = false else onBack() },
         actions = {
             if (generated) {
-                GlassToolbarIconButton(MiuixIcons.Regular.Remove, tr("export", "导出")) {
+                GlassToolbarIconButton(MiuixIcons.Remove, tr("export", "导出")) {
                     if (busy || posterLayer.size.width <= 0 || posterLayer.size.height <= 0) return@GlassToolbarIconButton
                     scope.launch {
                         busy = true
@@ -415,7 +415,7 @@ internal fun LyricShareRoute(model: AlawViewModel, onBack: () -> Unit, isActive:
                             },
                         ) {
                             Image(
-                                MiuixIcons.Regular.Copy,
+                                MiuixIcons.Copy,
                                 tr("copy_lyrics", "复制歌词"),
                                 Modifier.size(24.dp),
                                 colorFilter = ColorFilter.tint(MiuixTheme.colorScheme.onPrimary),
@@ -428,7 +428,7 @@ internal fun LyricShareRoute(model: AlawViewModel, onBack: () -> Unit, isActive:
                             onClick = { generated = true },
                         ) {
                             Image(
-                                MiuixIcons.Basic.Check,
+                                MiuixIcons.Check,
                                 tr("generate_share_image", "生成分享图片"),
                                 Modifier.size(24.dp),
                                 colorFilter = ColorFilter.tint(MiuixTheme.colorScheme.onPrimary),
@@ -980,7 +980,7 @@ private fun SelectLyricsStep(
                             if (coverBitmap != null) {
                                 Image(coverBitmap, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
                             } else {
-                                Image(MiuixIcons.Regular.Music, null, Modifier.size(22.dp), colorFilter = ColorFilter.tint(MiuixTheme.colorScheme.primary))
+                                Image(MiuixIcons.Music, null, Modifier.size(22.dp), colorFilter = ColorFilter.tint(MiuixTheme.colorScheme.primary))
                             }
                         }
                         Spacer(Modifier.width(12.dp))
@@ -1145,7 +1145,7 @@ private fun SelectLyricsStep(
                                     ) {
                                         if (checked) {
                                             Image(
-                                                MiuixIcons.Basic.Check,
+                                                MiuixIcons.Check,
                                                 null,
                                                 Modifier.size((14 * checkScale).dp),
                                                 colorFilter = ColorFilter.tint(MiuixTheme.colorScheme.onPrimary),

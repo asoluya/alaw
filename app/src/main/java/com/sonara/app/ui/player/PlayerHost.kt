@@ -3122,7 +3122,7 @@ private fun QueueSwipeRow(
                 scaleX = .72f + .28f * progress; scaleY = .72f + .28f * progress
                 alpha = progress; this.alpha = progress
             }.blur(((1f - progress) * 8f).dp).clip(CircleShape).background(ink.copy(alpha = .22f)), contentAlignment = Alignment.Center) {
-                Image(MiuixIcons.Regular.Delete, tr("delete", "删除"), Modifier.size(21.dp), colorFilter = ColorFilter.tint(ink))
+                Image(MiuixIcons.Delete, tr("delete", "删除"), Modifier.size(21.dp), colorFilter = ColorFilter.tint(ink))
             }
         }
         Row(Modifier.fillMaxWidth().graphicsLayer { translationX = offset.value }

@@ -168,7 +168,7 @@ internal fun TagEditorPage(model: AlawViewModel, song: Song, back: () -> Unit, i
                     InteractiveToolbarGlass(Modifier.size(60.dp).semantics { if (busy) disabled() },
                         LocalToolbarBackdrop.current, MiuixTheme.colorScheme.primary.copy(alpha = .80f),
                         onClick = { if (!busy) saveConfirm = true }) {
-                        Image(MiuixIcons.Basic.Check, tr("save", "保存"), Modifier.size(24.dp), colorFilter = ColorFilter.tint(MiuixTheme.colorScheme.onPrimary))
+                        Image(MiuixIcons.Check, tr("save", "保存"), Modifier.size(24.dp), colorFilter = ColorFilter.tint(MiuixTheme.colorScheme.onPrimary))
                     }
                 }
             }

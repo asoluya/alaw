@@ -678,7 +678,7 @@ private fun AlawShell(model: AlawViewModel, onEnterOobe: () -> Unit = {}) {
                                         null
                                     },
                                     largeTitleActions = if (tab == 1) {
-                                        { GlassToolbarIconButton(MiuixIcons.Regular.Settings, tr("settings", "设置")) { open("settings") } }
+                                        { GlassToolbarIconButton(MiuixIcons.Settings, tr("settings", "设置")) { open("settings") } }
                                     } else {
                                         null
                                     },

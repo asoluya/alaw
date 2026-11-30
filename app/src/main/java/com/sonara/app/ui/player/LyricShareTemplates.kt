@@ -586,7 +586,7 @@ private fun MistCoverPosterLayout(props: PosterRenderProps) {
                 if (props.coverBitmap != null) {
                     Image(props.coverBitmap, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
                 } else {
-                    Image(MiuixIcons.Regular.Music, null, Modifier.size(36.dp), colorFilter = ColorFilter.tint(props.colors.ink))
+                    Image(MiuixIcons.Music, null, Modifier.size(36.dp), colorFilter = ColorFilter.tint(props.colors.ink))
                 }
             }
             Spacer(Modifier.height(14.dp))
@@ -1078,7 +1078,7 @@ private fun CoverThumb(
         if (coverBitmap != null) {
             Image(coverBitmap, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
         } else {
-            Image(MiuixIcons.Regular.Music, null, Modifier.size(20.dp), colorFilter = ColorFilter.tint(Color.White.copy(alpha = .85f)))
+            Image(MiuixIcons.Music, null, Modifier.size(20.dp), colorFilter = ColorFilter.tint(Color.White.copy(alpha = .85f)))
         }
     }
 }

@@ -651,7 +651,7 @@ private fun LocalProfileImagePreview(
             )
         } else {
             Image(
-                imageVector = MiuixIcons.Regular.Music,
+                imageVector = MiuixIcons.Music,
                 contentDescription = null,
                 modifier = Modifier.size(36.dp),
                 colorFilter = ColorFilter.tint(MiuixTheme.colorScheme.primary),

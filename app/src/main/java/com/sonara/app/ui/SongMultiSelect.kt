@@ -144,7 +144,7 @@ internal fun SongMultiSelectFloatingToolbar(
                         modifier = Modifier.size(44.dp),
                     ) {
                         Icon(
-                            MiuixIcons.Regular.SelectAll,
+                            MiuixIcons.SelectAll,
                             tr("select_all", "全选"),
                             Modifier.size(24.dp),
                         )
@@ -156,7 +156,7 @@ internal fun SongMultiSelectFloatingToolbar(
                             modifier = Modifier.size(44.dp),
                         ) {
                             Icon(
-                                MiuixIcons.Regular.Download,
+                                MiuixIcons.Download,
                                 tr("download", "下载"),
                                 Modifier.size(24.dp),
                             )
@@ -169,7 +169,7 @@ internal fun SongMultiSelectFloatingToolbar(
                             modifier = Modifier.size(44.dp),
                         ) {
                             Icon(
-                                if (deleteAsHide) MiuixIcons.Regular.Hide else MiuixIcons.Regular.Delete,
+                                if (deleteAsHide) MiuixIcons.Hide else MiuixIcons.Delete,
                                 if (deleteAsHide) tr("block_song", "屏蔽该歌曲") else tr("delete", "删除"),
                                 Modifier.size(24.dp),
                                 tint = if (selectedCount > 0 && !busy) {
@@ -186,7 +186,7 @@ internal fun SongMultiSelectFloatingToolbar(
                         modifier = Modifier.size(44.dp),
                     ) {
                         Icon(
-                            MiuixIcons.Regular.AddCircle,
+                            MiuixIcons.AddCircle,
                             tr("add_to_queue", "添加到播放队列"),
                             Modifier.size(24.dp),
                         )
@@ -197,7 +197,7 @@ internal fun SongMultiSelectFloatingToolbar(
                         modifier = Modifier.size(44.dp),
                     ) {
                         Icon(
-                            MiuixIcons.Regular.AddFolder,
+                            MiuixIcons.AddFolder,
                             tr("add_to_playlist", "收藏到歌单"),
                             Modifier.size(24.dp),
                         )
@@ -208,7 +208,7 @@ internal fun SongMultiSelectFloatingToolbar(
                         modifier = Modifier.size(44.dp),
                     ) {
                         Icon(
-                            MiuixIcons.Regular.Close,
+                            MiuixIcons.Close,
                             tr("close", "关闭"),
                             Modifier.size(24.dp),
                         )
@@ -409,7 +409,7 @@ internal fun BatchPlaylistPickerSheet(
                     titleColor = BasicComponentColors(foreground, foreground.copy(alpha = .35f)),
                     startAction = {
                         Image(
-                            MiuixIcons.Regular.Add,
+                            MiuixIcons.Add,
                             null,
                             Modifier.padding(end = 12.dp).size(22.dp),
                             colorFilter = ColorFilter.tint(foreground),
@@ -490,25 +490,25 @@ internal fun PlaylistToolbarMenu(
         if (isLocalUserPlaylist) {
             DropdownItem(
                 tr("add_songs", "添加歌曲"),
-                icon = { modifier -> Image(MiuixIcons.Regular.Add, null, modifier.size(22.dp), colorFilter = ColorFilter.tint(iconColor)) },
+                icon = { modifier -> Image(MiuixIcons.Add, null, modifier.size(22.dp), colorFilter = ColorFilter.tint(iconColor)) },
             )
         } else {
             DropdownItem(
                 tr("refresh", "刷新"),
-                icon = { modifier -> Image(MiuixIcons.Regular.Refresh, null, modifier.size(22.dp), colorFilter = ColorFilter.tint(iconColor)) },
+                icon = { modifier -> Image(MiuixIcons.Refresh, null, modifier.size(22.dp), colorFilter = ColorFilter.tint(iconColor)) },
             )
         },
         DropdownItem(
             tr("shuffle", "随机播放"),
-            icon = { modifier -> Image(MiuixIcons.Regular.ConvertFile, null, modifier.size(22.dp), colorFilter = ColorFilter.tint(iconColor)) },
+            icon = { modifier -> Image(MiuixIcons.ConvertFile, null, modifier.size(22.dp), colorFilter = ColorFilter.tint(iconColor)) },
         ),
         DropdownItem(
             tr("multi_select", "多选"),
-            icon = { modifier -> Image(MiuixIcons.Regular.SelectAll, null, modifier.size(22.dp), colorFilter = ColorFilter.tint(iconColor)) },
+            icon = { modifier -> Image(MiuixIcons.SelectAll, null, modifier.size(22.dp), colorFilter = ColorFilter.tint(iconColor)) },
         ),
         DropdownItem(
             tr("sort", "排序"),
-            icon = { modifier -> Image(MiuixIcons.Regular.Sort, null, modifier.size(22.dp), colorFilter = ColorFilter.tint(iconColor)) },
+            icon = { modifier -> Image(MiuixIcons.Sort, null, modifier.size(22.dp), colorFilter = ColorFilter.tint(iconColor)) },
         ),
     )
     Box {

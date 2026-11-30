@@ -99,7 +99,7 @@ internal fun SongActionsSheet(model: AlawViewModel, request: SongActionRequest, 
                             fontSize = 13.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     }
                     IconButton(onClick = { model.toggleFavorite(song) }, modifier = Modifier.size(44.dp)) {
-                        Image(if (favorite) MiuixIcons.Regular.FavoritesFill else MiuixIcons.Regular.Favorites,
+                        Image(if (favorite) MiuixIcons.FavoritesFill else MiuixIcons.Favorites,
                             if (favorite) tr("unfavorite", "取消收藏") else tr("favorite", "收藏"), Modifier.size(24.dp),
                             colorFilter = ColorFilter.tint(if (favorite) FavoriteActiveColor else expressive.onSurface))
                     }
@@ -113,7 +113,7 @@ internal fun SongActionsSheet(model: AlawViewModel, request: SongActionRequest, 
                             fontSize = 13.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     }
                     IconButton(onClick = { model.toggleFavorite(song) }, modifier = Modifier.size(48.dp)) {
-                        Image(if (favorite) MiuixIcons.Regular.FavoritesFill else MiuixIcons.Regular.Favorites,
+                        Image(if (favorite) MiuixIcons.FavoritesFill else MiuixIcons.Favorites,
                             if (favorite) tr("unfavorite", "取消收藏") else tr("favorite", "收藏"), Modifier.size(26.dp), colorFilter = ColorFilter.tint(if (favorite) FavoriteActiveColor else foreground))
                     }
                 }
@@ -121,36 +121,36 @@ internal fun SongActionsSheet(model: AlawViewModel, request: SongActionRequest, 
             divider()
             val groupModifier = if (expressive != null) Modifier.fillMaxWidth().padding(horizontal = 16.dp) else Modifier.fillMaxWidth()
             Column(groupModifier, verticalArrangement = Arrangement.spacedBy(if (expressive != null) 2.dp else 0.dp)) {
-                action(MiuixIcons.Regular.Layers, tr("play_next", "下一首播放"),
+                action(MiuixIcons.Layers, tr("play_next", "下一首播放"),
                     position = SheetItemPosition.TOP) { model.enqueueNext(song); dismiss() }
-                action(MiuixIcons.Regular.Playlist, tr("add_to_queue", "添加到播放队列"), position = SheetItemPosition.MIDDLE) { model.enqueue(song); dismiss() }
-                action(MiuixIcons.Regular.AddFolder, tr("add_to_playlist", "收藏到歌单"),
+                action(MiuixIcons.Playlist, tr("add_to_queue", "添加到播放队列"), position = SheetItemPosition.MIDDLE) { model.enqueue(song); dismiss() }
+                action(MiuixIcons.AddFolder, tr("add_to_playlist", "收藏到歌单"),
                     position = if (request.remove != null) SheetItemPosition.MIDDLE else SheetItemPosition.BOTTOM) { playlistMounted = true; playlistOpen = true }
                 request.remove?.let { remove ->
-                    action(MiuixIcons.Regular.Delete, tr("remove_from_playlist", "从歌单移除"), position = SheetItemPosition.BOTTOM) { remove(); dismiss() }
+                    action(MiuixIcons.Delete, tr("remove_from_playlist", "从歌单移除"), position = SheetItemPosition.BOTTOM) { remove(); dismiss() }
                 }
             }
             divider()
             Column(groupModifier, verticalArrangement = Arrangement.spacedBy(if (expressive != null) 2.dp else 0.dp)) {
-                action(MiuixIcons.Regular.Album, tr("album", "专辑"), song.album, song.albumId > 0 || song.album.isNotBlank() || !song.cloud,
+                action(MiuixIcons.Album, tr("album", "专辑"), song.album, song.albumId > 0 || song.album.isNotBlank() || !song.cloud,
                     position = SheetItemPosition.TOP) { model.openSongAlbum(song); dismiss() }
                 val artistPosition = SheetItemPosition.MIDDLE
-                if (artists.size > 1) SheetDropdown(MiuixIcons.Regular.ContactsCircle, tr("artist", "艺术家"), song.artist, request.backdrop,
+                if (artists.size > 1) SheetDropdown(MiuixIcons.ContactsCircle, tr("artist", "艺术家"), song.artist, request.backdrop,
                     DropdownEntry(artists.map { artist -> DropdownItem(artist.name, enabled = !song.cloud || artist.id > 0 || artist.name.isNotBlank(),
                         icon = { Artwork(artist.artwork, it.size(30.dp), circular = true) },
                         onClick = { model.openSongArtist(song, artist); dismiss() }) }), expressive = expressive, position = artistPosition)
-                else action(MiuixIcons.Regular.ContactsCircle, tr("artist", "艺术家"), song.artist, !song.cloud || song.artistId > 0 || song.artist.isNotBlank(),
+                else action(MiuixIcons.ContactsCircle, tr("artist", "艺术家"), song.artist, !song.cloud || song.artistId > 0 || song.artist.isNotBlank(),
                     position = artistPosition) { model.openSongArtist(song); dismiss() }
                 if (!song.cloud) {
-                    action(MiuixIcons.Regular.File, tr("tag_editor", "标签编辑器"), position = SheetItemPosition.MIDDLE) { dismiss(); editTags(song) }
-                    action(MiuixIcons.Regular.Info, tr("audio_info", "音频信息"), position = SheetItemPosition.BOTTOM) { audioInfoOpen = true }
+                    action(MiuixIcons.File, tr("tag_editor", "标签编辑器"), position = SheetItemPosition.MIDDLE) { dismiss(); editTags(song) }
+                    action(MiuixIcons.Info, tr("audio_info", "音频信息"), position = SheetItemPosition.BOTTOM) { audioInfoOpen = true }
                 }
             }
             if (!song.cloud) {
                 divider()
                 Column(groupModifier) {
                     SheetActionRow(
-                        icon = MiuixIcons.Regular.Hide,
+                        icon = MiuixIcons.Hide,
                         title = tr("block_song", "屏蔽该歌曲"),
                         expressive = expressive,
                         position = SheetItemPosition.SINGLE,

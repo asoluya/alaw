@@ -210,24 +210,24 @@ private fun KugouShortcutGrid(model: AlawViewModel, open: (String) -> Unit) {
     val localTitle = tr("mine_music", "我的音乐")
     Column(Modifier.padding(top = 14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            ShortcutCard(Modifier.weight(1f), Color(0xFFF5516C), MiuixIcons.Regular.FavoritesFill,
+            ShortcutCard(Modifier.weight(1f), Color(0xFFF5516C), MiuixIcons.FavoritesFill,
                 tr("grid_favorites", "我的喜欢"), "$favoriteCount ${tr("song_count_unit", "首")}") {
                 model.openCollection(MusicCollection("favorites", favoritesTitle, "", favoriteTracks, favoriteTracks.firstOrNull()?.artwork.orEmpty()))
             }
-            ShortcutCard(Modifier.weight(1f), Color(0xFF4A90E2), MiuixIcons.Regular.Recent,
+            ShortcutCard(Modifier.weight(1f), Color(0xFF4A90E2), MiuixIcons.Recent,
                 tr("grid_recent", "播放历史"), "${recentTracks.size} ${tr("song_count_unit", "首")}") {
                 model.openCollection(MusicCollection("recent", recentTitle, "", recentTracks, recentTracks.firstOrNull()?.artwork.orEmpty()))
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            ShortcutCard(Modifier.weight(1f), Color(0xFF35BFA5), MiuixIcons.Regular.Music,
+            ShortcutCard(Modifier.weight(1f), Color(0xFF35BFA5), MiuixIcons.Music,
                 localTitle, "${model.songs.size} ${tr("song_count_unit", "首")}") {
                 // r12: opens the real local library page (stack route "local" —
                 // the former bottom-bar local tab, moved under this page); it
                 // used to open a plain "local_all" collection of every song.
                 open("local")
             }
-            ShortcutCard(Modifier.weight(1f), Color(0xFF5B8DEF), MiuixIcons.Regular.CloudFill,
+            ShortcutCard(Modifier.weight(1f), Color(0xFF5B8DEF), MiuixIcons.CloudFill,
                 tr("grid_cloud_drive", "云盘音乐"), "${model.kugouCloudSongs.size} ${tr("song_count_unit", "首")}") {
                 // r19 (item 7): this card is the cloud drive's only entry —
                 // it opens the CloudDrivePage (list + upload); the hub
@@ -335,7 +335,7 @@ private fun CollectedPlaylistRow(
                 }
             }
             Image(
-                MiuixIcons.Basic.ArrowRight,
+                MiuixIcons.ArrowRight,
                 null,
                 Modifier.size(DropdownDefaults.ArrowSize),
                 colorFilter = ColorFilter.tint(MiuixTheme.colorScheme.onSurfaceVariantActions),

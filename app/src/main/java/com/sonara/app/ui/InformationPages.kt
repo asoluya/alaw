@@ -78,7 +78,7 @@ fun AboutPage(
                             Text("asoluya", style = MiuixTheme.textStyles.body1, fontWeight = FontWeight.Bold)
                             Text("github.com/asoluya", style = MiuixTheme.textStyles.body2, color = MiuixTheme.colorScheme.onSurfaceVariantSummary, modifier = Modifier.padding(top = 3.dp))
                         }
-                        Image(MiuixIcons.Regular.ChevronForward, null, Modifier.size(22.dp), colorFilter = ColorFilter.tint(MiuixTheme.colorScheme.onSurfaceVariantSummary))
+                        Image(MiuixIcons.ChevronForward, null, Modifier.size(22.dp), colorFilter = ColorFilter.tint(MiuixTheme.colorScheme.onSurfaceVariantSummary))
                     }
                 }
             }

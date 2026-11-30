@@ -370,7 +370,7 @@ private fun OobeFrame(
                 Row(Modifier.fillMaxWidth().height(76.dp), verticalAlignment = Alignment.CenterVertically) {
                     if (back != null) {
                         Image(
-                            MiuixIcons.Regular.ChevronBackward,
+                            MiuixIcons.ChevronBackward,
                             tr("返回", "返回"),
                             Modifier.size(38.dp).clickable(onClick = back),
                             colorFilter = ColorFilter.tint(MiuixTheme.colorScheme.onBackground),
@@ -477,7 +477,7 @@ private fun OobeWelcomePage(next: () -> Unit) {
             contentAlignment = Alignment.Center,
         ) {
             Image(
-                MiuixIcons.Regular.ChevronForward,
+                MiuixIcons.ChevronForward,
                 tr("oobe_continue", "继续"),
                 Modifier.size(34.dp),
                 colorFilter = ColorFilter.tint(onBrandAccent),
@@ -682,13 +682,13 @@ private fun OobeStatusCard(
                     colorFilter = ColorFilter.tint(accent),
                 )
                 OobeStatusState.ACTION -> Image(
-                    MiuixIcons.Regular.ChevronForward,
+                    MiuixIcons.ChevronForward,
                     null,
                     Modifier.size(22.dp),
                     colorFilter = ColorFilter.tint(MiuixTheme.colorScheme.onSurfaceVariantSummary),
                 )
                 OobeStatusState.ERROR -> Image(
-                    MiuixIcons.Regular.Close,
+                    MiuixIcons.Close,
                     null,
                     Modifier.size(24.dp),
                     colorFilter = ColorFilter.tint(Color(0xFFE53935)),
@@ -883,7 +883,7 @@ private fun OobeBackButton(onClick: () -> Unit) {
         contentAlignment = Alignment.Center,
     ) {
         Image(
-            MiuixIcons.Regular.ChevronBackward,
+            MiuixIcons.ChevronBackward,
             tr("返回", "返回"),
             Modifier.size(27.dp),
             colorFilter = ColorFilter.tint(MiuixTheme.colorScheme.onSurface),
