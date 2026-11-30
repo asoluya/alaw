@@ -1,0 +1,43 @@
+package com.sonara.app
+
+import android.app.Application
+import android.content.Context
+import com.sonara.app.data.*
+import coil3.ImageLoader
+import coil3.SingletonImageLoader
+import coil3.disk.DiskCache
+import coil3.memory.MemoryCache
+import coil3.network.okhttp.OkHttpNetworkFetcherFactory
+import okio.Path.Companion.toOkioPath
+
+class AlawApplication : Application(), SingletonImageLoader.Factory {
+    lateinit var nowPlaying: com.sonara.app.playback.NowPlayingSettings; private set
+    lateinit var alawMix: com.sonara.app.alawmix.AlawMixSettings; private set
+    lateinit var settings: AlawSettings; private set
+    internal lateinit var navigationMaterial: com.sonara.app.ui.navigation.NavigationMaterialStore; private set
+    lateinit var history: LibraryHistory; private set
+    lateinit var kugou: KugouApi; private set
+    override fun onCreate() {
+        super.onCreate()
+        settings = AlawSettings(this)
+        navigationMaterial = com.sonara.app.ui.navigation.NavigationMaterialStore(this)
+        nowPlaying = com.sonara.app.playback.NowPlayingSettings(this)
+        alawMix = com.sonara.app.alawmix.AlawMixSettings(this)
+        history = LibraryHistory(this)
+        kugou = KugouApi(this)
+        com.sonara.app.download.MusicDownloads.resume(this)
+    }
+    override fun newImageLoader(context: Context): ImageLoader = ImageLoader.Builder(context)
+        .components {
+            add(CloudImageResizeInterceptor())
+            add(OkHttpNetworkFetcherFactory(callFactory = { CloudHttpClient.media }))
+            add(LocalAudioArtworkFetcher.Factory(context))
+        }
+        .memoryCache { MemoryCache.Builder().maxSizePercent(context, .15).build() }
+        .diskCache { DiskCache.Builder().directory(cacheDir.resolve("artwork").toOkioPath()).maxSizeBytes(256L * 1024 * 1024).build() }
+        .build()
+    fun kugouAudioCacheScope(): String {
+        val id = kugou.userId().trim()
+        return if (id.isNotEmpty() && id != "0") "k$id" else "guest"
+    }
+}

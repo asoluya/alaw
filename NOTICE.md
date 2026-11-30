@@ -1,0 +1,73 @@
+# Source acknowledgements
+
+- upstream — AGPL-3.0-or-later. Navigation renderers, glass dropdowns/dialogs/search, title bars, motion, theme picker, About/Donate layouts and associated original assets are ported from the user-provided source checkout. Host injection and Xposed settings transport are excluded.
+- Retro Music — Hemanth Savarala and contributors; GPL-3.0-or-later. `RetroHomePage.kt` and `HomeLibrary.kt` adapt HomeFragment/HomeAdapter, default home XML geometry, Repository, LastAddedRepository and TopPlayedRepository to MIUIX Compose. MediaLibrary follows its merged MediaStore collection and in-memory locale sorting approach.
+- MIUIX — Yukonga and contributors; Apache-2.0. UI, preference components, extended icons and progressive blur. The files in `ui/cascade/` adapt WindowIconCascadingDropdownMenu, CascadingListPopupLayout, CascadingMorphContent, MorphHeaderRow and the popup reveal mask from MIUIX; changes replace popup hosting and surfaces with the upstream Backdrop recipe.
+- Backdrop / Shapes — Kyant and contributors; Apache-2.0 (`io.github.kyant0:backdrop:2.0.0`, `io.github.kyant0:shapes:1.2.0`). Glass rendering and squircle shapes.
+- NeteaseCloudMusicApiEnhanced — MIT. `OfficialNeteaseClient.kt` ports request field mapping and WEAPI/EAPI encryption from module files and util/crypto.js to Kotlin/JCA. This includes the Heartbeat, daily and discovery song recommendations, and user following request mappings. The Node service remains an optional separate deployment. The original MIT license is included in `app/src/main/assets/licenses/NeteaseCloudMusicApiEnhanced-MIT.txt`.
+- QQMusicApi (`jsososo/QQMusicApi`) — https://github.com/jsososo/QQMusicApi; GPL-3.0. `OfficialQqClient.kt` and `QqMusicApi.kt` reference its endpoint conventions and official `u.y.qq.com` / `c.y.qq.com` request/parameter mappings (compatible under GPLv3/AGPLv3). A self-hosted `QQMusicApi` server remains an optional separate deployment. Complete GPL-3.0 text is included in `app/src/main/assets/licenses/HyperMusicCover-GPL-3.0.txt`.
+- AndroidX (Core, Activity Compose, Lifecycle, WorkManager), AndroidX Media3, JetBrains Compose Multiplatform, Coil, and OkHttp retain their respective upstream notices and licenses (Apache-2.0).
+- jaudiotagger — LGPL-2.1, https://github.com/Adonai/jaudiotagger-android. Used for local audio tag editing; the complete license is included in `app/src/main/assets/licenses/jaudiotagger-LGPL-2.1.txt`.
+
+
+
+HyperMusicCover — https://github.com/zyl6932/HyperMusicCover
+Copyright (C) 2026 zyl6932, AGPL-3.0.
+Imported's 2026-10-30 snapshot: NcmLyrics, QqLyrics, KuwoLyrics,
+WebLyrics, TtmlHub, QrcCrypt, TimedText, TrackName, LyricMatch, LyricParse,
+LyricLine, LyricMotion, LyricFocus, LyricTransition, LyricWordRenderer,
+LyricGlow and LyricGlowMask. Source hashes: docs/player-source-manifest.json.
+Changes: app namespace; hook/thread/logging dependencies replaced by app
+lifecycle adapters; current track IDs, coroutine cancellation and playback
+position supplied by Media3. PlayerLyricView adapts the original row layout,
+staggered springs, emphasis, cached depth blur and word rendering for a player
+viewport, adding touch seeking and a continuous edge blur/fade shader.
+Original notices and license texts are included:
+licenses/HyperMusicCover-NOTICE.txt
+licenses/HyperMusicCover-AGPL-3.0.txt
+licenses/HyperMusicCover-GPL-3.0.txt
+
+HyperLyrics Enhanced — https://github.com/juren233/HyperLyrics-Enhanced
+Copyright 2026 juren233 and contributors.
+GPL-3.0: lyric matching and QQ QRC decryption (combined under GPLv3/AGPLv3 s13).
+Apache-2.0: Kuwo provider and LunaBeat TTML Hub client; headers retained.
+
+Accompanist Lyrics Core 0.4.7 — https://github.com/6xingyv/Accompanist-Lyrics
+Copyright its respective contributors, Apache-2.0; used unmodified as a dependency.
+MaterialKolor 5.0.0 — https://github.com/jordond/MaterialKolor
+Copyright Jordon de Hoog and contributors, MIT.
+Material Color Utilities — Copyright Google / Material Foundation, Apache-2.0.
+Monet seed quantization and ambient orbit adapted from the upstream
+ContributorsGallery.kt. No Material UI widgets are exposed.
+
+Player icon artwork — extracted from user-provided Apple Music 7.0.0-beta.
+Now-playing vectors are preserved under renamed ic_player_* resources.
+Copyright Apple Inc. and original rights holders; these proprietary resources
+are not relicensed under the application's AGPL license.
+Extraction hashes are recorded locally in the Git-ignored docs/ directory.
+The former NetEase player controls have been replaced.
+
+- ZXing Core 3.5.3 — ZXing authors; Apache-2.0. Used unmodified for DSP preset QR images. License and upstream third-party notices: `app/src/main/assets/licenses/ZXing-Apache-2.0.txt`. DSP is independently implemented from documented formulas; research and parameter audit: `AUDIO_EFFECTS.md`.
+- COUI-Kit 0.0.1-alpha9 — https://github.com/ItosEO/COUI-Kit; MPL-2.0. Used unmodified as a dependency (`io.github.itoseo:coui:0.0.1-alpha9`) for playlist title-bar search (`SearchBar`) and `CouiBackdrop` sampling. Full license: `app/src/main/assets/licenses/COUI-Kit-MPL-2.0.txt`; upstream third-party notices (`NOTICE`, `coui-skia-LICENSE`, `coui-androidx-LICENSE`) and trademark policy (`TRADEMARKS.md`) remain applicable in `META-INF/coui/` and the upstream repository.
+- OneUI_Kit — https://github.com/TGP258/OneUI_Kit; MIT (`Copyright (c) 2026 The One UI Kit Authors`), originating from `OneUIProject/oneui-design` (https://github.com/OneUIProject/oneui-design) & `OneUIProject/oneui-core` (https://github.com/OneUIProject/oneui-core) (MIT, `Copyright (c) 2022 Yanndroid & BlackMesa123`). `MonetTones`, `OneUiPalette`, `BoSwitchView`, `DragOnlySeekBar`, and `OneUiWidgets` are imported under `dev.pascal.oneuikit` to power the `One` interface style, One UI navigation bar, and `One` Now Playing theme; `DragOnlySeekBar` extends standard `android.widget.SeekBar` (per `docs/components.md`) to avoid SESL/AndroidX classpath conflicts, with custom seed support and Compose state-sync helpers. Full MIT license & retained upstream notices: `app/src/main/assets/licenses/OneUI-Kit-MIT.txt`. One UI is a trademark of Samsung Electronics Co., Ltd.; this usage is unofficial and implies no affiliation or endorsement.
+
+Player appearance additions (2026-11-12): PlayerLyricView adds visual-center focus while browsing and smooth sharp/depth-mask blending to the imported lyric renderer (AGPL-3.0). Lyrics render inline in SDR with the original held-note animation; the separate HDR panel and extended-range output have been removed. Existing upstream notices and license texts remain applicable.
+
+- upstream Depth Wallpaper — AGPL-3.0-or-later. `app/src/main/java/com/sonara/app/spatialcover/` (`SpatialCoverModels.kt`, `SpatialCoverPipeline.kt`, `SpatialCoverGeometry.kt`, `SpatialCoverCanvas.kt`, `SpatialRuntimeLoader.kt`) and `ui/SpatialCoverPages.kt` adapt the on-device depth estimation, matting mask refinement, background inpainting, foreground relief displacement, gyroscope parallax renderer, and on-demand resource downloader. Modifications: integrated into Alaw's Now Playing chrome and album-scoped spatial cache (`album` + `albumArtist` key sharing with full-screen cache preview/management).
+- HyperExtreme — https://github.com/22Frederic/HyperExtreme; AGPL-3.0. Referenced alongside upstream Depth Wallpaper for dual-layer spatial parallax and relief rendering concepts.
+- Apple Music Motion Cover — Adapted from the upstream HyperMusicCover snapshot (`MotionArt.java`, `MotionCover.java`, Copyright (C) 2026 zyl6932, AGPL-3.0) in `data/AppleMusicMotionCover.kt` and `ui/player/AnimatedMotionCoverVideo.kt`. Changes: Kotlin coroutine fetcher using OkHttp and Media3 `ExoPlayer` + `TextureView` playback, album-scoped `.mp4` cache (`am_motion_cache`), and forced Immersive Cover activation when motion artwork is available.
+- ONNX Runtime Android 1.31.0 — https://github.com/microsoft/onnxruntime; MIT (`Copyright (c) Microsoft Corporation`). Java bindings (`com.microsoft.onnxruntime:onnxruntime-android:1.31.0`) are used for on-device Spatial Cover and Alaw Sing inference; native `arm64-v8a` shared libraries (`libonnxruntime.so`, `libonnxruntime4j_jni.so`) are excluded from the APK and downloaded on demand with SHA-256 verification. Complete MIT license: `app/src/main/assets/licenses/ONNXRuntime-MIT.txt`.
+- Optional Qualcomm QNN Runtime Pack (`qnn-runtime-2.51.0-sd8elite-arm64-v8a.zip`, not bundled in the APK; downloaded on demand from the on-demand resource host): bundles `libonnxruntime_providers_qnn.so` (Microsoft ONNX Runtime, MIT) together with Qualcomm AI Engine Direct (QNN SDK 2.51.0) Hexagon HTP (v79/v81) and Adreno GPU shared libraries for Snapdragon 8 Elite and newer devices. Qualcomm QNN redistributable binaries remain subject to Qualcomm's proprietary SDK license and are not relicensed under AGPL-3.0.
+- Optional Spatial Cover & Alaw Sing ONNX Models (not bundled in the APK; downloaded separately from the on-demand resource host on user request):
+  - Depth Anything V2 Small (INT8) — https://github.com/DepthAnything/Depth-Anything-V2 (Apache-2.0)
+  - Depth Anything 3 Base (INT8) — https://github.com/ByteDance-Seed/depth-anything-3 (Apache-2.0)
+  - MiDaS v2.1 Small — https://github.com/isl-org/MiDaS (MIT)
+  - U2Netp & ISNet / rembg — https://github.com/danielgatis/rembg (MIT; originating U^2-Net and DIS models under Apache-2.0)
+  - BiRefNet Lite (INT8) — https://github.com/ZhengPeng7/BiRefNet (MIT)
+  - HTDemucs v4 (INT8 / FP16) — https://github.com/facebookresearch/demucs (MIT)
+  - MDX-Net Vocal / Instrumental Models (`kuielab_b_vocals`, `UVR-MDX-NET-Inst_HQ_4`, `Kim_Vocal_2`) — https://github.com/Anjok07/ultimatevocalremovergui & https://github.com/kuielab/sdx23 (MIT)
+- Shizuku 13.1.5 — https://github.com/RikkaApps/Shizuku; Apache-2.0. Used unmodified (`dev.rikka.shizuku:api:13.1.5`, `dev.rikka.shizuku:provider:13.1.5`) for optional secondary rear-display playback/lyrics launching. Full license: `app/src/main/assets/licenses/Apache-2.0.txt`.
+- decent-player — https://github.com/Ma145/decent-player; MIT (`Copyright (c) 2026 Marcelo Silva`). The native `usbdevfs` isochronous USB Audio driver (`app/src/main/cpp/usb-audio-output.{h,cpp}`) and Kotlin/Media3 exclusive USB audio output pipeline (`app/src/main/java/com/sonara/app/audio/usb/`) adapt `decent-usb-audio-driver` and `decent-usb-audio-wrapper-media3`. Modifications: UAC 1.0 & UAC 2.0 descriptor/rate support, full 16/24/32-bit PCM conversion matrix, live exclusive-mode toggling, USB detach invalidation, mono-to-stereo expansion, and `SonicAudioProcessor` playback-speed support. Full MIT license: `app/src/main/assets/licenses/decent-player-MIT.txt`.
+- Alaw original components (`AGPL-3.0-or-later`): Cover themes (`PlayerCoverflow.kt`, `PlayerTiledWall.kt`, Square/Coverflow/Tiled gyroscope tilt parallax and MIUIX highlight outlines), Alaw Sing on-device vocal/instrumental separation & live stem mixing (`com/sonara/app/sing/`, `ui/AlawSingPages.kt`, `ui/player/AlawSingControl.kt`, Qualcomm QNN NPU/GPU backend auto-benchmark, and multi-select WAV/ZIP stem cache export), OpenAI-compatible LLM lyric translation with cache & raw history inspector (`com/sonara/app/lyrics/Llm*`), in-app GitHub release updater (`AppUpdateManager.kt`, `SoftwareUpdatePage.kt`), multi-account NetEase & QQ Music session management and WebView login (`OfficialLoginActivity.kt`, `CloudAccountSession.kt`, `SwitchUserPage.kt`, `QqMusicApi.kt`, `OfficialQqClient.kt`, `CloudHubPage.kt` source filter, and pure-local cloud toggle), AGSL lyric-theme shader backgrounds (`PlayerLyricThemeShaders.kt`), 3D Cel-Shaded Tokyo cityscape and City Walk mode (`PlayerTokyoCityPrimitives.kt`, `PlayerTokyoCityScene.kt`), frameless Lyric Share Studio themes & Tokyo scene controls (`LyricShareTemplates.kt`, `LyricSharePages.kt`), global solid-color fallback (`disableAdvancedMaterial`), and audio metadata inspection.
+
+- Alaw original components, continued (`AGPL-3.0-or-later`): Multi-size desktop widgets (`com/sonara/app/widget/`), Cutout Ring Indicator & overlay controller (`CutoutRingSettings.kt`, `CutoutRingGeometry.kt`, `CutoutRingOverlayController.kt`, `CutoutRingSettingsPage.kt`), OOBE onboarding flow (`Oobe.kt`, `OobeFeatureArt.kt`), Oklab & Monet curve theming (`OklabThemeEngine.kt`), custom effect visualizers (`CustomEffectsVisuals.kt`), home banner media & Motion Photo playback/export (`HomeBannerMedia.kt`, `BannerThemeColor.kt`, `BannerOverviewOverlay.kt`, `MotionPhotoSupport.kt`, `MotionPhotoExporter.kt`), home section ordering & irregular cover aspect-ratio adaptation (`HomeOrderPage.kt`, `CoverAspectRatio.kt`), NetEase listen report, scrobble tracker, discover albums & categorized charts (`NeteaseListenReport.kt`, `NeteaseListenStore.kt`, `NeteaseScrobbleTracker.kt`, `NeteaseCharts.kt`, `CloudChartsPage.kt`, `NeteaseHomeRecommendations.kt`, `NeteaseListenReportPage.kt`), cloud network policy (`CloudNetworkPolicy.kt`), and blocked songs / filename block rules (`BlockedSongsStore.kt`, `BlockedSongsPage.kt`, `FilenameBlockRules.kt`, `FilenameBlockRulesDialog.kt`).
