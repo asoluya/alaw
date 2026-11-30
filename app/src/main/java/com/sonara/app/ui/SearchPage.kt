@@ -98,14 +98,18 @@ internal fun SearchPage(model: AlawViewModel, padding: PaddingValues, open: (Str
         val hits = model.searchHits
         LazyColumn(Modifier.weight(1f).fillMaxWidth()) {
             when {
-                model.searching && hits.isEmpty() -> item {
+                model.searching && hits.isEmpty() -> item(contentType = "hint") {
                     SearchHint(tr("category_search_searching", "正在搜索…"))
                 }
-                hits.isEmpty() -> item {
+                hits.isEmpty() -> item(contentType = "hint") {
                     SearchHint(tr("category_search_empty", "没有找到匹配的音乐"))
                 }
                 else -> {
-                    items(hits, key = { it.key }) { hit ->
+                    // r51: the results column mixes two row layouts
+                    // (SongRow vs SearchCategoryRow) — a contentType per
+                    // kind lets the lazy pool recycle within a kind
+                    // during a fling instead of across kinds.
+                    items(hits, key = { it.key }, contentType = { hit -> if (hit.song != null) "song_row" else "category_row" }) { hit ->
                         val song = hit.song
                         if (song != null) {
                             SongRow(song, model, onClick = { model.openSearchHit(hit) })
@@ -113,7 +117,7 @@ internal fun SearchPage(model: AlawViewModel, padding: PaddingValues, open: (Str
                             SearchCategoryRow(hit) { model.openSearchHit(hit) }
                         }
                     }
-                    if (model.searchHasMore) item {
+                    if (model.searchHasMore) item(contentType = "load_more") {
                         Row(
                             Modifier.fillMaxWidth().clickable(onClick = model::loadMoreSearch)
                                 .padding(horizontal = 4.dp, vertical = 14.dp),

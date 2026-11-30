@@ -620,7 +620,21 @@ class AlawViewModel(application: Application) : AndroidViewModel(application) {
         runCatching {
             val loader = SingletonImageLoader.get(app)
             distinct.forEach { url ->
-                loader.enqueue(ImageRequest.Builder(app).data(url).build())
+                // r51: cap the warm decode at 512px. An unsized enqueue
+                // decodes at the source's original size (Kugou album art
+                // runs 1000px+) into the memory cache under an
+                // original-size key the display requests never hit
+                // exactly — they resolve at their layout size and bridge
+                // this entry in as a placeholder via
+                // findCachedArtworkMemoryEntry, then decode their own
+                // size from the disk cache. 512px covers every surface
+                // warmed here (rows at 44–48dp, cards at ~164dp wide —
+                // ≈500px at xxhdpi) at a fraction of the decode and
+                // memory-cache footprint, so warmed entries stop
+                // evicting the display-size entries the lists actually
+                // reuse. The player page's own artwork loads are
+                // separate requests and keep their full size.
+                loader.enqueue(ImageRequest.Builder(app).data(url).size(512).build())
             }
         }
     }

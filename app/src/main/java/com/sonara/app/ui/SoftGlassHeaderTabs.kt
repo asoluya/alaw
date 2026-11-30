@@ -10,6 +10,10 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.*
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalDensity
@@ -24,7 +28,6 @@ import com.kyant.shapes.Capsule
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import top.yukonga.miuix.kmp.material.isRuntimeShaderSupported
-import kotlin.math.roundToInt
 
 internal data class SoftGlassHeaderTabsColors(
     val surfaceTint: Color,
@@ -89,6 +92,11 @@ internal fun SoftGlassHeaderTabs(
         AppUiStyle.HYPER -> Unit
     }
     val backdrop = LocalToolbarBackdrop.current
+    // r51: same r11 freeze the bottom bar and the mini player already
+    // apply — while shell motion runs, the backdrop texture changes
+    // every frame, so this bar's lens skips re-sampling it and returns
+    // untouched the moment motion settles (resting look unchanged).
+    val glassMotionActive = LocalGlassMotionActive.current
     val scheme = MiuixTheme.colorScheme
     val dark = scheme.surface.luminance() < .5f
     val colorStyle = LocalAppInterfaceStyle.current == AppInterfaceStyle.COLOR
@@ -111,15 +119,19 @@ internal fun SoftGlassHeaderTabs(
             vibrancy()
             if (glassSpec != null) {
                 blur(glassSpec.blurRadius.toPx())
-                lens(
-                    glassSpec.refractionHeight.toPx(),
-                    glassSpec.refractionAmount.toPx(),
-                    depthEffect = glassSpec.depthEffect,
-                    chromaticAberration = glassSpec.chromaticAberration,
-                )
+                if (!glassMotionActive) {
+                    lens(
+                        glassSpec.refractionHeight.toPx(),
+                        glassSpec.refractionAmount.toPx(),
+                        depthEffect = glassSpec.depthEffect,
+                        chromaticAberration = glassSpec.chromaticAberration,
+                    )
+                }
             } else {
                 blur(3.dp.toPx())
-                lens(10.dp.toPx(), 24.dp.toPx(), depthEffect = true, chromaticAberration = true)
+                if (!glassMotionActive) {
+                    lens(10.dp.toPx(), 24.dp.toPx(), depthEffect = true, chromaticAberration = true)
+                }
             }
         },
         highlight = { Highlight.Default.copy(alpha = glassSpec?.highlightAlpha ?: .62f) },
@@ -154,19 +166,29 @@ internal fun SoftGlassHeaderTabs(
                 Modifier.height(53.dp * 0.93f * 0.97f * 0.92f - 8.dp)
                     .then(if (scrollable) Modifier.horizontalScroll(rememberScrollState()) else Modifier),
             ) {
-                Box(Modifier.width(contentWidth).fillMaxHeight()) {
-                    val pos = position.value.coerceIn(0f, (tabs.size - 1).coerceAtLeast(0).toFloat())
-                    val stretch = (position.velocity * 0.12f).coerceIn(-0.6f, 0.6f)
-                    val start = pos + minOf(stretch, 0f)
-                    val end = pos + 1f + maxOf(stretch, 0f)
-                    Box(
-                        Modifier
-                            .offset { IntOffset((start * tabWidthPx).roundToInt(), 0) }
-                            .width(tabWidth * (end - start))
-                            .fillMaxHeight()
-                            .clip(shape)
-                            .background(colors.selectedContainer),
-                    )
+                Box(
+                    Modifier.width(contentWidth).fillMaxHeight().drawBehind {
+                        // r51: the selection pill is drawn, not composed —
+                        // position/velocity are read here, in the draw
+                        // phase, so the selection spring's frames only
+                        // invalidate this layer's draw instead of
+                        // recomposing the bar and re-measuring a pill Box
+                        // per frame (the r50 top-tab recipe). Geometry
+                        // and fill are unchanged: the pill spans
+                        // [start, end] tab widths at full height with
+                        // full-round (capsule) corners, under the labels.
+                        val pos = position.value.coerceIn(0f, (tabs.size - 1).coerceAtLeast(0).toFloat())
+                        val stretch = (position.velocity * 0.12f).coerceIn(-0.6f, 0.6f)
+                        val start = pos + minOf(stretch, 0f)
+                        val end = pos + 1f + maxOf(stretch, 0f)
+                        drawRoundRect(
+                            color = colors.selectedContainer,
+                            topLeft = Offset(start * tabWidthPx, 0f),
+                            size = Size(tabWidthPx * (end - start), size.height),
+                            cornerRadius = CornerRadius(size.height / 2f),
+                        )
+                    },
+                ) {
                     Row(Modifier.fillMaxSize()) {
                         tabs.forEachIndexed { index, label ->
                             Box(

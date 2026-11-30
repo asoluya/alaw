@@ -170,7 +170,7 @@ internal fun HomeRecommendTab(model: AlawViewModel, padding: PaddingValues) {
         // still loading now renders nothing (neutral blank); the
         // sections pop in when their data lands, as before.
         if (daily.isEmpty() && brush.isEmpty() && model.kugouAccount == null) {
-            item("empty") {
+            item("empty", contentType = "empty") {
                 Text(
                     tr("home_discover_empty", "登录酷狗后，这里会显示每日推荐与刷歌推荐"),
                     style = MiuixTheme.textStyles.body2,
@@ -179,19 +179,23 @@ internal fun HomeRecommendTab(model: AlawViewModel, padding: PaddingValues) {
                 )
             }
         }
+        // r51: contentType per layout kind (header vs song row vs the
+        // empty text) — this column mixes all three, and typed items
+        // let the lazy pool recycle a scrolled-off header as the next
+        // header instead of re-composing across kinds during a fling.
         if (daily.isNotEmpty()) {
-            item("daily_title") {
+            item("daily_title", contentType = "header") {
                 DiscoverSectionHeader(tr("daily_recommend", "每日推荐")) { model.openHomeDaily() }
             }
-            itemsIndexed(daily.take(4), key = { _, song -> "daily:${song.key}" }) { index, song ->
+            itemsIndexed(daily.take(4), key = { _, song -> "daily:${song.key}" }, contentType = { _, _ -> "song_row" }) { index, song ->
                 DiscoverSongRow(song, model, Modifier.padding(horizontal = 16.dp).fillMaxWidth()) { model.play(daily, index) }
             }
         }
         if (brush.isNotEmpty()) {
-            item("brush_title") {
+            item("brush_title", contentType = "header") {
                 DiscoverSectionHeader(tr("brush_recommend", "刷歌推荐")) { model.openHomeBrush() }
             }
-            itemsIndexed(brush.take(4), key = { _, song -> "brush:${song.key}" }) { index, song ->
+            itemsIndexed(brush.take(4), key = { _, song -> "brush:${song.key}" }, contentType = { _, _ -> "song_row" }) { index, song ->
                 DiscoverSongRow(song, model, Modifier.padding(horizontal = 16.dp).fillMaxWidth()) { model.play(brush, index) }
             }
         }

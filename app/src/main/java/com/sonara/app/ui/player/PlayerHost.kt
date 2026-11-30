@@ -362,7 +362,12 @@ internal fun PlayerHost(model: AlawViewModel, backdrop: Backdrop, miniVisible: B
             Modifier.fillMaxSize().graphicsLayer {
                 alpha = (if (morphProgress.value > 0f) 1f else 0f) * shareBgAlpha
             }
-                .blur(shareBgBlur).layerBackdrop(playerBackdrop).miuixLayerBackdrop(miuixBackdrop)
+                // r51: shareBgBlur is 0.dp outside share mode (the steady
+                // state) — skip the blur node then, the same guard the
+                // share-chrome sites below already use; the recorded
+                // backdrop texture is pixel-identical either way.
+                .then(if (shareBgBlur > 0.dp) Modifier.blur(shareBgBlur) else Modifier)
+                .layerBackdrop(playerBackdrop).miuixLayerBackdrop(miuixBackdrop)
         }
         // Publish the actual reveal progress, including drag/predictive back and cancelled gestures.
         // The shell blurs its own page layers so shared artwork/metadata stay sharp.
@@ -1313,7 +1318,9 @@ private fun FullPlayerGlassCardLayer(
             .offset(glassCardRect.left, glassTop)
             .size(glassCardRect.width, glassCardRect.height)
             .graphicsLayer { this.alpha = if (m.coverflowActive) 0f else m.alpha * (1f - m.p) * m.shareChromeAlpha }
-            .blur(m.shareChromeBlur)
+            // r51: shareChromeBlur is 0.dp whenever share mode is off —
+            // guard it like the sites at the share-chrome scrims below.
+            .then(if (m.shareChromeBlur > 0.dp) Modifier.blur(m.shareChromeBlur) else Modifier)
             .then(cardMaterial)
             .clip(RoundedCornerShape(30.dp))
             .drawWithContent {
@@ -1450,7 +1457,7 @@ private fun FullPlayerArtworkLayer(
                             translationX = m.miniShift
                             this.alpha = immScrimStrength * m.shareChromeAlpha
                         }
-                        .blur(m.shareChromeBlur)
+                        .then(if (m.shareChromeBlur > 0.dp) Modifier.blur(m.shareChromeBlur) else Modifier)
                         .background(
                             Brush.horizontalGradient(
                                 0f to Color.Transparent,
@@ -1472,7 +1479,7 @@ private fun FullPlayerArtworkLayer(
                             translationX = m.miniShift
                             this.alpha = immScrimStrength * m.shareChromeAlpha
                         }
-                        .blur(m.shareChromeBlur)
+                        .then(if (m.shareChromeBlur > 0.dp) Modifier.blur(m.shareChromeBlur) else Modifier)
                         .background(
                             Brush.verticalGradient(
                                 0f to Color.Transparent,
