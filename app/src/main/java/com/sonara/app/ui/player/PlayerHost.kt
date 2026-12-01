@@ -447,6 +447,7 @@ internal fun PlayerHost(model: AlawViewModel, backdrop: Backdrop, miniVisible: B
                         mixVisual = mixVisual,
                         shareTransition = lyricShareTransition,
                         onExpand = { onOpenChange(true) }, onClose = { onOpenChange(false) },
+                        openPage = openPage,
                         swipeEnabled = open && !settlingSwipe && !lyricMenuOpen && !actionsBusy && !shareOpening,
                         onSwipeStart = { gesturing = true; playerSwipeGesturing = true; scope.launch { expansion.stop() } },
                         onSwipeDelta = { swipeDistance = (swipeDistance + it).coerceIn(0f, swipeRange) },
@@ -537,6 +538,7 @@ internal fun PlayerHost(model: AlawViewModel, backdrop: Backdrop, miniVisible: B
                             mixVisual = mixVisual,
                             shareTransition = null,
                             onExpand = { onOpenChange(true) }, onClose = { onOpenChange(false) },
+                            openPage = openPage,
                             swipeEnabled = false,
                             onSwipeStart = {}, onSwipeDelta = {}, onSwipeRelease = {}, onSwipeCancel = {},
                             onLyrics = onLyricsToggle, queueOpen = queueOpen,
@@ -689,6 +691,7 @@ private fun FullPlayer(model: AlawViewModel, progress: Float, expansion: State<F
                        motionVideoAllowed: Boolean = false,
                        prepareStage: Boolean = false,
                        onQueue: () -> Unit, openSharePage: (Int, Rect?, Rect?) -> Unit,
+                       openPage: (String) -> Unit,
                        expressive: PlayerExpressiveColors? = null,
                        oneUi: PlayerOneUiColors? = null) {
     val song = model.current ?: return
@@ -888,7 +891,19 @@ private fun FullPlayer(model: AlawViewModel, progress: Float, expansion: State<F
             onTextHeightChange = { textHeight = it },
             queueBlend = queueBlend,
             onMore = onMore,
-            onOpenArtist = { model.openSongArtist(song); onClose() },
+            onOpenArtist = {
+                // r54: mirror the action sheet's proven openCollectionFromSheet
+                // sequence — push the collection, close the player, then open
+                // the page explicitly. The old form relied on the shell's
+                // collection LaunchedEffect alone and never landed on device.
+                val beforeId = model.activeCollectionId
+                model.openSongArtist(song)
+                onClose()
+                val afterId = model.activeCollectionId
+                if (afterId > 0L && (afterId != beforeId || model.collection != null)) {
+                    openPage("collection:$afterId")
+                }
+            },
             onLyricMenuExpanded = onLyricMenuExpanded,
         )
     }
@@ -2214,11 +2229,14 @@ private fun FullPlayerMetadataAndActionsLayer(
             .blur(m.shareChromeBlur + if (landscapeGeom != null || m.usesStageDock) ((1f - landscapeMetaChrome) * (if (m.coverflowActive) 6f else 14f)).dp else 0.dp),
     ) {
         // r12: the metadata block's tap layer is split into a title zone and
-        // an artist zone (weights follow the 25sp/21sp line heights). The
-        // artist zone opens the song's artist page when fully expanded —
-        // it used to share the block's expand/lyrics click, so tapping the
-        // singer's name never navigated anywhere. In the mini state both
-        // zones keep the shared expand click.
+        // an artist zone. The artist zone opens the song's artist page when
+        // fully expanded — it used to share the block's expand/lyrics click,
+        // so tapping the singer's name never navigated anywhere. In the mini
+        // state both zones keep the shared expand click.
+        // r54: the zones used to be an invisible overlay column of weighted
+        // click boxes floated over the text column; on device the artist
+        // zone's click never landed. The handlers now sit on the rendered
+        // rows themselves, so a zone cannot drift from what is drawn.
         val metaClickEnabled = !m.shareActive && !tiledWallDragging && landscapeMetaChrome > 0.1f &&
             (!m.usesStageDock || m.coverflowSharedVis > 0.5f)
         val artistNavEnabled = metaClickEnabled && m.e > 0.5f && mixVisual == null && song.artist.isNotBlank()
@@ -2232,32 +2250,48 @@ private fun FullPlayerMetadataAndActionsLayer(
                     scaleX = textScale
                     scaleY = textScale
                     this.alpha = m.miniAlpha * if (mixVisual == null) 1f else mixFromAlpha
-                }
-                .clickable(
-                    interactionSource = remember { MutableInteractionSource() },
-                    indication = null,
-                    enabled = !m.shareActive && !tiledWallDragging && landscapeMetaChrome > 0.1f && (!m.usesStageDock || m.coverflowSharedVis > 0.5f),
-                    onClick = m.sharedClick,
-                ),
+                },
         ) {
-            Text(
-                mixVisual?.fromTitle ?: song.title,
-                color = textColor,
-                fontSize = 20.sp * metadataSize,
-                lineHeight = 25.sp * metadataSize,
-                fontWeight = FontWeight.Bold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Text(
-                mixVisual?.fromArtist ?: song.artist,
-                color = artistColor,
-                fontSize = 16.sp * metadataSize,
-                lineHeight = 21.sp * metadataSize,
-                fontWeight = FontWeight.SemiBold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        enabled = metaClickEnabled,
+                        onClick = m.sharedClick,
+                    ),
+            ) {
+                Text(
+                    mixVisual?.fromTitle ?: song.title,
+                    color = textColor,
+                    fontSize = 20.sp * metadataSize,
+                    lineHeight = 25.sp * metadataSize,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        enabled = metaClickEnabled,
+                        onClick = { if (artistNavEnabled) onOpenArtist() else m.sharedClick() },
+                    ),
+            ) {
+                Text(
+                    mixVisual?.fromArtist ?: song.artist,
+                    color = artistColor,
+                    fontSize = 16.sp * metadataSize,
+                    lineHeight = 21.sp * metadataSize,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         }
         if (mixVisual != null) {
             Column(
@@ -2290,30 +2324,6 @@ private fun FullPlayerMetadataAndActionsLayer(
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-        }
-        Column(Modifier.matchParentSize()) {
-            Box(
-                Modifier
-                    .fillMaxWidth()
-                    .weight(25f)
-                    .clickable(
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = null,
-                        enabled = metaClickEnabled,
-                        onClick = m.sharedClick,
-                    ),
-            )
-            Box(
-                Modifier
-                    .fillMaxWidth()
-                    .weight(21f)
-                    .clickable(
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = null,
-                        enabled = metaClickEnabled,
-                        onClick = { if (artistNavEnabled) onOpenArtist() else m.sharedClick() },
-                    ),
-            )
         }
     }
 
