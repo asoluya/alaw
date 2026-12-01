@@ -19,6 +19,7 @@ class AlawApplication : Application(), SingletonImageLoader.Factory {
     lateinit var kugou: KugouApi; private set
     override fun onCreate() {
         super.onCreate()
+        com.sonara.app.data.NavLog.attach(this)
         settings = AlawSettings(this)
         navigationMaterial = com.sonara.app.ui.navigation.NavigationMaterialStore(this)
         nowPlaying = com.sonara.app.playback.NowPlayingSettings(this)

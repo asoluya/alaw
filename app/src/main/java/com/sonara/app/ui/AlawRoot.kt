@@ -410,6 +410,7 @@ private fun AlawShell(model: AlawViewModel, onEnterOobe: () -> Unit = {}) {
     LaunchedEffect(model.activeCollectionId) {
         val route = "collection:${model.activeCollectionId}"
         if (model.collection != null && route !in pages) open(route)
+        com.sonara.app.data.NavLog.log("root", "collectionEffect id=${model.activeCollectionId} route=$route inPages=${route in pages} pages=$pages playerOpen=$playerOpen")
     }
     val collectionIds = model.collectionDestinationIds
     LaunchedEffect(collectionIds) {

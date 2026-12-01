@@ -1279,7 +1279,11 @@ class AlawViewModel(application: Application) : AndroidViewModel(application) {
 
     /** Opens a Kugou artist's song list as a paged cloud collection (artist/audios). */
     fun openKugouArtist(artistId: Long, name: String, artwork: String) {
-        if (!cloudEnabled || artistId <= 0L) return
+        if (!cloudEnabled || artistId <= 0L) {
+            com.sonara.app.data.NavLog.log("artist", "openKugouArtist blocked cloudEnabled=$cloudEnabled id=$artistId")
+            return
+        }
+        com.sonara.app.data.NavLog.log("artist", "openKugouArtist id=$artistId name='$name'")
         val content = catalogContent(catalogKey("artist", artistId)) {
             CloudPlaylistContent(CloudPlaylist(artistId, name, 0, artwork), source = "artist")
         }
@@ -2000,12 +2004,19 @@ class AlawViewModel(application: Application) : AndroidViewModel(application) {
             else resolvedCatalogIds[song.key]?.let { if (artist) it.second else it.first }?.takeIf { it > 0 } ?: rawId
         val title = if (artist) song.artist else song.album
         val nextKey = "${if (song.cloud) "cloud:" else ""}${if (artist) "artist" else "album"}:$id"
-        if (collection?.key == nextKey) return
+        com.sonara.app.data.NavLog.log("catalog", "openSongCatalog artist=$artist cloud=${song.cloud} rawId=$rawId id=$id title='$title' nextKey=$nextKey current=${collection?.key} key=${song.key}")
+        if (collection?.key == nextKey) {
+            com.sonara.app.data.NavLog.log("catalog", "dead-end: already on this collection")
+            return
+        }
         // Cloud songs with no catalog id used to dead-end here (the action
         // sheet's artist row was disabled on exactly this condition). A
         // name can still be resolved through the Kugou search channels —
         // /search/artist for singers, /search/album for albums (r20).
-        if (song.cloud && id <= 0 && title.isBlank()) return
+        if (song.cloud && id <= 0 && title.isBlank()) {
+            com.sonara.app.data.NavLog.log("catalog", "dead-end: cloud song with no id and blank title")
+            return
+        }
         if (!song.cloud) {
             val tracks = songs.filter { if (artist) if (id > 0) it.artistId == id else it.creditedArtists().any { credit -> credit.name.equals(title, true) }
                 else if (id > 0) it.albumId == id else it.album == title }
@@ -2031,10 +2042,15 @@ class AlawViewModel(application: Application) : AndroidViewModel(application) {
      * pushes the collection route itself when the page lands.
      */
     private fun resolveKugouArtistByName(song: Song, name: String) {
-        if (!cloudEnabled) return
+        if (!cloudEnabled) {
+            com.sonara.app.data.NavLog.log("resolve", "blocked: cloud disabled, name='$name'")
+            return
+        }
         viewModelScope.launch {
-            val artists = runCatching { app.kugou.searchArtists(name, 0, 10).items }.getOrNull().orEmpty()
+            val result = runCatching { app.kugou.searchArtists(name, 0, 10).items }
+            val artists = result.getOrNull().orEmpty()
             val match = artists.firstOrNull { it.name.equals(name, ignoreCase = true) } ?: artists.firstOrNull()
+            com.sonara.app.data.NavLog.log("resolve", "name='$name' error=${result.exceptionOrNull()?.message} hits=${artists.size} first=${artists.firstOrNull()?.let { "${it.name}:${it.id}" }} match=${match?.let { "${it.name}:${it.id}" }}")
             if (match != null && match.id > 0) {
                 openKugouArtist(match.id, match.name, match.artwork.ifBlank { song.artwork })
             }

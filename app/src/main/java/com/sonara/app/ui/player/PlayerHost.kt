@@ -900,6 +900,7 @@ private fun FullPlayer(model: AlawViewModel, progress: Float, expansion: State<F
                 model.openSongArtist(song)
                 onClose()
                 val afterId = model.activeCollectionId
+                com.sonara.app.data.NavLog.log("player", "onOpenArtist before=$beforeId after=$afterId collection=${model.collection?.key}")
                 if (afterId > 0L && (afterId != beforeId || model.collection != null)) {
                     openPage("collection:$afterId")
                 }
@@ -2279,7 +2280,10 @@ private fun FullPlayerMetadataAndActionsLayer(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
                         enabled = metaClickEnabled,
-                        onClick = { if (artistNavEnabled) onOpenArtist() else m.sharedClick() },
+                        onClick = {
+                            com.sonara.app.data.NavLog.log("meta", "artist tap nav=$artistNavEnabled meta=$metaClickEnabled e=${m.e} mix=${mixVisual != null} share=${m.shareActive} artist='${song.artist}' artistId=${song.artistId} cloud=${song.cloud} key=${song.key}")
+                            if (artistNavEnabled) onOpenArtist() else m.sharedClick()
+                        },
                     ),
             ) {
                 Text(
