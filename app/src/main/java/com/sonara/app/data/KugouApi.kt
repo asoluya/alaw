@@ -1263,18 +1263,28 @@ class KugouApi(
         registerDevice()
         val page = offset + 1
         val json = requestBlocking("search/artist", mapOf(
-            "keywords" to query, "page" to "$page", "pagesize" to "$pageSize"))
-        val data = json.optJSONObject("data") ?: json
-        val list = data.optJSONArray("info") ?: data.optJSONArray("list") ?: JSONArray()
+            "keyword" to query, "page" to "$page", "pagesize" to "$pageSize"))
+        // md3's production parser handles `data` as a BARE LIST first: the
+        // concept-version singer search returns the hits directly in data,
+        // not wrapped in an object with info/list. The old code only looked
+        // for data.info / data.list and silently parsed zero artists, which
+        // dead-ended every artist-name tap whose song carried no singer id
+        // (r55, proven by the r54 probe log: hits=0 for 颜人中/卢广仲).
+        val dataObj = json.optJSONObject("data")
+        val list = json.optJSONArray("data")
+            ?: dataObj?.optJSONArray("info") ?: dataObj?.optJSONArray("list") ?: dataObj?.optJSONArray("artists")
+            ?: json.optJSONArray("info") ?: json.optJSONArray("list") ?: JSONArray()
+        fun clean(s: String) = s.replace(Regex("<[^>]*>"), "").trim()
         val artists = (0 until list.length()).mapNotNull { i ->
             val o = list.optJSONObject(i) ?: return@mapNotNull null
-            val id = o.optLong("singerid", o.optLong("singer_id", o.optLong("author_id", o.optLong("id", 0L))))
-            val name = o.optString("singername", o.optString("singer_name", o.optString("author_name", o.optString("name"))))
+            val id = o.optLong("singerid", o.optLong("artist_id", o.optLong("AuthorID", o.optLong("singer_id", o.optLong("author_id", o.optLong("mix_singer_id", o.optLong("id", 0L)))))))
+            val name = clean(o.optString("singername", o.optString("artist_name", o.optString("SingerName", o.optString("singer_name", o.optString("author_name", o.optString("name")))))))
             if (id <= 0L || name.isBlank()) return@mapNotNull null
             val artwork = o.optString("imgurl", o.optString("pic", o.optString("avatar"))).replace("{size}", "480")
             KugouArtist(id, name, artwork, o.optInt("songcount", o.optInt("song_count", 0)))
         }
-        val total = data.optInt("total", 0)
+        NavLog.log("api", "searchArtists q='$query' list=${list.length()} parsed=${artists.size} first=${artists.firstOrNull()?.let { "${it.name}:${it.id}" }} raw=${json.toString().take(240)}")
+        val total = dataObj?.optInt("total", 0) ?: 0
         CloudPage(artists, page, artists.isNotEmpty() && (total == 0 || page * pageSize < total), total.takeIf { it > 0 })
     }
 
@@ -1321,8 +1331,13 @@ class KugouApi(
         val page = offset + 1
         val json = requestBlocking("search/album", mapOf(
             "keyword" to query, "page" to "$page", "pagesize" to "$pageSize"))
-        val data = json.optJSONObject("data") ?: json
-        val list = data.optJSONArray("info") ?: data.optJSONArray("list") ?: data.optJSONArray("albums") ?: JSONArray()
+        // Same r55 lesson as searchArtists: md3 handles `data` as a bare
+        // list here too; keep the object fallbacks for the other envelope.
+        val dataObj = json.optJSONObject("data")
+        val list = json.optJSONArray("data")
+            ?: dataObj?.optJSONArray("info") ?: dataObj?.optJSONArray("list") ?: dataObj?.optJSONArray("albums")
+            ?: json.optJSONArray("info") ?: json.optJSONArray("list") ?: JSONArray()
+        val data = dataObj ?: json
         fun clean(s: String) = s.replace("<em>", "").replace("</em>", "").trim()
         val albums = (0 until list.length()).mapNotNull { i ->
             val o = list.optJSONObject(i) ?: return@mapNotNull null
