@@ -51,7 +51,7 @@ KugouSymbols& symbols() {
 extern "C" {
 
 JNIEXPORT jint JNICALL
-Java_com_sonara_app_data_KugouServerBridge_nativeStart(JNIEnv* env, jobject /* thiz */,
+Java_com_alaw_app_data_KugouServerBridge_nativeStart(JNIEnv* env, jobject /* thiz */,
                                                        jint port, jstring data_dir) {
     std::lock_guard<std::mutex> lock(g_mutex);
     KugouSymbols& s = symbols();
@@ -64,21 +64,21 @@ Java_com_sonara_app_data_KugouServerBridge_nativeStart(JNIEnv* env, jobject /* t
 }
 
 JNIEXPORT void JNICALL
-Java_com_sonara_app_data_KugouServerBridge_nativeStop(JNIEnv* /* env */, jobject /* thiz */) {
+Java_com_alaw_app_data_KugouServerBridge_nativeStop(JNIEnv* /* env */, jobject /* thiz */) {
     std::lock_guard<std::mutex> lock(g_mutex);
     KugouSymbols& s = symbols();
     if (s.loaded) s.stop();
 }
 
 JNIEXPORT jint JNICALL
-Java_com_sonara_app_data_KugouServerBridge_nativeIsRunning(JNIEnv* /* env */, jobject /* thiz */) {
+Java_com_alaw_app_data_KugouServerBridge_nativeIsRunning(JNIEnv* /* env */, jobject /* thiz */) {
     std::lock_guard<std::mutex> lock(g_mutex);
     KugouSymbols& s = symbols();
     return s.loaded ? s.is_running() : 0;
 }
 
 JNIEXPORT jint JNICALL
-Java_com_sonara_app_data_KugouServerBridge_nativePort(JNIEnv* /* env */, jobject /* thiz */) {
+Java_com_alaw_app_data_KugouServerBridge_nativePort(JNIEnv* /* env */, jobject /* thiz */) {
     std::lock_guard<std::mutex> lock(g_mutex);
     KugouSymbols& s = symbols();
     return s.loaded ? s.get_port() : 0;

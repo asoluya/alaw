@@ -29,7 +29,7 @@ val hasReleaseSigning = !releaseStoreFile.isNullOrBlank() &&
 val buildDate = LocalDate.now().toString().replace('-', '.')
 
 android {
-    namespace = "com.sonara.app"
+    namespace = "com.alaw.app"
     // Miuix 0.9.5-rc04 / Compose 1.13 要求 compileSdk 37.2（minorApiLevel 2），
     // 与 Mibo 同写法；targetSdk 不动。
     compileSdk {
@@ -45,11 +45,11 @@ android {
         }
     }
     defaultConfig {
-        applicationId = "com.sonara.app"
+        applicationId = "com.alaw.app"
         minSdk = 33
         targetSdk = 37
-        versionCode = 6
-        versionName = "1.0.5"
+        versionCode = 1
+        versionName = "1.0"
         buildConfigField("String", "BUILD_DATE", "\"$buildDate\"")
         ndk {
             abiFilters += listOf("arm64-v8a")

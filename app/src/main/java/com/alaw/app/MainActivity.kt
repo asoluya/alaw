@@ -1,0 +1,42 @@
+package com.alaw.app
+
+import android.os.Bundle
+import android.content.Intent
+import android.view.KeyEvent
+import android.view.WindowManager
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
+import com.alaw.app.ui.AlawRoot
+
+class MainActivity : ComponentActivity() {
+    companion object { const val ACTION_MEDIA_PLAYER = "com.alaw.app.OPEN_PLAYER" }
+    var mediaPlayerRequest by mutableIntStateOf(0); private set
+    private val model by viewModels<AlawViewModel>()
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        window.attributes = window.attributes.apply {
+            layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+        }
+        mediaPlayerRequest = savedInstanceState?.getInt("mediaPlayerRequest", 0) ?: 0
+        if (savedInstanceState == null) acceptMediaIntent(intent)
+        setContent { AlawRoot(model) }
+    }
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        acceptMediaIntent(intent)
+    }
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putInt("mediaPlayerRequest", mediaPlayerRequest)
+        super.onSaveInstanceState(outState)
+    }
+    private fun acceptMediaIntent(intent: Intent?) {
+        if (intent?.action == ACTION_MEDIA_PLAYER) mediaPlayerRequest++
+    }
+}

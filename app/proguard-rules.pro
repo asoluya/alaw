@@ -1,8 +1,8 @@
 -keepattributes Signature,InnerClasses,EnclosingMethod
 -keep class org.jaudiotagger.** { *; }
 -keep class ai.onnxruntime.** { *; }
--keep class com.sonara.app.rear.RearScreenShellService { *; }
--keep class com.sonara.app.audio.usb.UsbAudioStream { *; }
+-keep class com.alaw.app.rear.RearScreenShellService { *; }
+-keep class com.alaw.app.audio.usb.UsbAudioStream { *; }
 
 # Desktop AWT/ImageIO/Swing references inside jaudiotagger unused on Android
 -dontwarn java.awt.Graphics2D
@@ -34,31 +34,31 @@
 }
 
 # --- 酷狗 Rust 服务 JNI 桥（本轮最关键，原规则缺失）---
-# 出处：app/src/main/java/com/sonara/app/data/KugouServer.kt 的
+# 出处：app/src/main/java/com/alaw/app/data/KugouServer.kt 的
 # internal object KugouServerBridge（external fun nativeStart/nativeStop/
 # nativeIsRunning/nativePort），由 app/src/main/cpp/kugou-bridge.cpp 以
-# 符号名 Java_com_sonara_app_data_KugouServerBridge_native* 按名绑定，
+# 符号名 Java_com_alaw_app_data_KugouServerBridge_native* 按名绑定，
 # 无 RegisterNatives。类名或方法名被混淆/裁剪后 native 调用直接
 # UnsatisfiedLinkError，且 KugouServer 的 runCatching 会把它吞成
 # 「酷狗源不可用」静默失效——不会崩、只会没源，必须整类全保。
 # 桥的另一侧（libkugou_server.so）走 dlsym 的 C ABI
 # （start_server/stop_server/is_server_running/get_server_port），
 # 不回调 Java，无额外规则需求；.so 内部的 md3 JNI 导出符号与本 app 无关。
--keep class com.sonara.app.data.KugouServerBridge { *; }
+-keep class com.alaw.app.data.KugouServerBridge { *; }
 
 # --- USB 音频 JNI（上方旧规则保留，本条为出处说明）---
-# com.sonara.app.audio.usb.UsbAudioStream 的整类 keep 已在文件上方存在：
-# usb-audio-output.cpp 同样以 Java_com_sonara_app_audio_usb_UsbAudioStream_*
+# com.alaw.app.audio.usb.UsbAudioStream 的整类 keep 已在文件上方存在：
+# usb-audio-output.cpp 同样以 Java_com_alaw_app_audio_usb_UsbAudioStream_*
 # 按名绑定 11 个 native 方法。注：当前源码树里已无该 Kotlin 类
 # （C++ 符号处于已导出但无 Kotlin 调用方状态），规则保留作防御，零成本。
 
 # --- WorkManager Worker 按类名反射实例化 ---
-# 出处：com.sonara.app.download.MusicDownloadWorker : CoroutineWorker
+# 出处：com.alaw.app.download.MusicDownloadWorker : CoroutineWorker
 # （download/MusicDownloads.kt:109）。WorkManager 把 worker 的类名写进
 # 自身数据库并在执行时按名反射构造；类名被混淆后，debug 版已入队/已落库
 # 的下载任务在升级到 release 版后会按旧名找不到类而失败。androidx.work 的
 # consumer rules 只保构造签名、不保类名，故在此点名全保类名。
--keep class com.sonara.app.download.MusicDownloadWorker { *; }
+-keep class com.alaw.app.download.MusicDownloadWorker { *; }
 
 # --- Media3 的 FFmpeg 扩展解码器（反射加载 + 自带 JNI）---
 # 出处：playback/PlaybackService.kt 的 DefaultRenderersFactory 设置了

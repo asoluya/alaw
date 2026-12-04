@@ -28,7 +28,7 @@
 
 ## 概要
 
-Alaw（パッケージ名 `com.sonara.app`）は、Android 13（API 33）以上向けの音楽プレイヤーです。MIUIX の UI コンポーネント、Backdrop のガラスマテリアル、Media3 オーディオエンジンを組み合わせ、完全オフラインのローカル再生と任意の NetEase Cloud Music / QQ Music オンライン機能の両方に対応しています。
+Alaw（パッケージ名 `com.alaw.app`）は、Android 13（API 33）以上向けの音楽プレイヤーです。MIUIX の UI コンポーネント、Backdrop のガラスマテリアル、Media3 オーディオエンジンを組み合わせ、完全オフラインのローカル再生と任意の NetEase Cloud Music / QQ Music オンライン機能の両方に対応しています。
 
 ソースコードのバージョンは [app/build.gradle.kts](app/build.gradle.kts) の `versionName` を基準とし、README ではバージョン文字列を重複管理しません。ダウンロードとリリースノートは [Releases](https://github.com/asoluya/alaw/releases) を参照してください。
 

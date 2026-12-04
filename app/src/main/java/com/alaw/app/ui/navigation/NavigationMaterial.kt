@@ -1,0 +1,29 @@
+package com.alaw.app.ui.navigation
+
+/** Shared recipe multipliers; 100 preserves the renderer's original per-style defaults. */
+data class NavigationMaterial(
+    val blur: Int = 100,
+    val opacity: Int = 100,
+    val refraction: Int = 100,
+    val thickness: Int = 100,
+    val highlight: Int = 100,
+    val dispersion: Boolean? = null,
+    val selectionOpacity: Int = 100,
+) {
+    fun normalized() = copy(blur = blur.coerceIn(0, 300), opacity = opacity.coerceIn(0, 250),
+        refraction = refraction.coerceIn(0, 200), thickness = thickness.coerceIn(0, 200),
+        highlight = highlight.coerceIn(0, 200), selectionOpacity = selectionOpacity.coerceIn(0, 300))
+    fun alpha(original: Float): Float = (original * opacity / 100f).coerceIn(0f, 1f)
+    fun light(original: Float): Float = (original * highlight / 100f).coerceIn(0f, 1f)
+}
+
+object NavigationMaterialSettings {
+    val styles = listOf(NavigationStyle.HYPER_OS_FLOATING)
+    fun defaults(style: NavigationStyle): NavigationMaterial = when (style) {
+        NavigationStyle.HYPER_OS_FLOATING -> NavigationMaterial(
+            blur = 244, opacity = 42, refraction = 0, thickness = 0,
+            highlight = 160, selectionOpacity = 45, dispersion = false,
+        )
+        else -> NavigationMaterial()
+    }
+}
