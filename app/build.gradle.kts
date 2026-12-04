@@ -30,7 +30,7 @@ val buildDate = LocalDate.now().toString().replace('-', '.')
 
 android {
     namespace = "com.sonara.app"
-    // Miuix 0.9.5-rc03 / Compose 1.13 要求 compileSdk 37.2（minorApiLevel 2），
+    // Miuix 0.9.5-rc04 / Compose 1.13 要求 compileSdk 37.2（minorApiLevel 2），
     // 与 Mibo 同写法；targetSdk 不动。
     compileSdk {
         version = release(37) {
@@ -100,15 +100,15 @@ dependencies {
     implementation("com.github.Adonai:jaudiotagger:2.3.15")
     implementation("androidx.work:work-runtime-ktx:2.11.0")
     implementation("com.mocharealm.accompanist:lyrics-core:0.4.7")
-    // 必须与 miuix-ui 0.9.5-rc03 传递带入的版本一致（见下方 constraints 说明）。
+    // 必须与 miuix-ui 0.9.5-rc04 传递带入的版本一致（见下方 constraints 说明）。
     implementation("com.materialkolor:material-color-utilities:6.1.0")
-    implementation("top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc03")
-    implementation("top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc03")
+    implementation("top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc04")
+    implementation("top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc04")
     // rc03 起 miuix-icons 模块被移除，改用 miuix-icons-symbol（符号图标）；
     // 旧名引用由 app/src/main/java/top/yukonga/miuix/kmp/icon/ 下的兼容层过桥。
-    implementation("top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc03")
-    implementation("top.yukonga.miuix.kmp:miuix-blur-android:0.9.5-rc03")
-    implementation("top.yukonga.miuix.kmp:miuix-material-android:0.9.5-rc03")
+    implementation("top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc04")
+    implementation("top.yukonga.miuix.kmp:miuix-blur-android:0.9.5-rc04")
+    implementation("top.yukonga.miuix.kmp:miuix-material-android:0.9.5-rc04")
     implementation("io.github.kyant0:backdrop:2.0.0")
     implementation("io.github.kyant0:shapes:1.2.0")
     implementation("io.github.itoseo:coui:0.0.1-alpha9")
@@ -127,7 +127,7 @@ dependencies {
     implementation("io.coil-kt.coil3:coil-network-okhttp:3.3.0")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     constraints {
-        // miuix-ui 0.9.5-rc03 在其 Gradle 模块元数据里仅以 runtime 方式带入
+        // miuix-ui 0.9.5-rc04 在其 Gradle 模块元数据里仅以 runtime 方式带入
         // material-color-utilities-android:6.1.0：它不进编译类路径，却会在运行时
         // 类路径上按「取最高版本」顶掉 app 自己声明的版本。曾因此出现 app 按
         // 5.0.0 编译、运行时却是 6.0.0，SchemeExpressive 构造签名对不上，
