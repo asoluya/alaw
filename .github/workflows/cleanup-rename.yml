@@ -1,0 +1,17 @@
+name: Cleanup rename leftovers
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove old com.sonara tree
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git rm -r app/src/main/java/com/sonara app/src/test/java/com/sonara app/src/main/res/drawable-nodpi/ic_sonara_sp.png app/src/main/res/drawable-nodpi/ic_sonara_text_sp.png
+          git commit -m "chore: remove old com.sonara tree after rename to Alaw"
+          git push
